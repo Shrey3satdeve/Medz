@@ -196,15 +196,18 @@
       <h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p></a>
       <div class="pcard-foot">${priceHTML(p)}${ctrl(p)}</div></article>`;
   }
+  const organImg = (p) => p.organ ? `<img class="organ" src="assets/img/organs/${p.organ}.webp" alt="" width="160" height="160" loading="lazy" decoding="async">` : "";
   function testCard(p) {
     return `<article class="tcard"><a href="test.html?id=${p.id}">
-      <div class="tcard-top"><span class="tag ${p.fasting ? "tag-amber" : "tag-green"}">${p.fasting ? "Fasting needed" : "No fasting"}</span><span class="muted" style="font-size:13px;font-weight:600">${esc(p.cat)}</span></div>
+      <div class="tcard-art">${organImg(p)}<span class="organ-pill">${esc(p.organLabel || p.cat)}</span><span class="tag ${p.fasting ? "tag-amber" : "tag-green"}">${p.fasting ? "Fasting needed" : "No fasting"}</span></div>
       <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+      ${p.forShort ? `<ul class="fit"><li class="yes">${icon("check")}<span><b>For:</b> ${esc(p.forShort)}</span></li><li class="no">${icon("x")}<span>${esc(p.notFor)}</span></li></ul>` : ""}
       <div class="tcard-meta"><span>${icon("list-checks")}${p.params} parameter${p.params > 1 ? "s" : ""}</span><span>${icon("clock")}Report ${esc(p.tat.toLowerCase())}</span>${tubes(p)}</div></a>
       <div class="pcard-foot" style="padding:6px 0 0">${priceHTML(p)}${ctrl(p)}</div></article>`;
   }
   function pkgCard(p) {
     return `<article class="pkg${p.featured ? " featured" : ""}">
+      ${organImg(p).replace('class="organ"', 'class="organ pkg-art"')}
       ${p.featured ? `<span class="tag pick">Best value</span>` : ""}
       <h3>${esc(p.name)}</h3><p class="count">${p.tests}+ tests, free home collection</p>
       <ul>${p.includes.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>
@@ -263,8 +266,10 @@
       detail.innerHTML = `<div class="detail">
         <div class="detail-main">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="lab-tests.html">Lab tests</a><span>/</span><span aria-current="page">${esc(p.short || p.name)}</span></nav>
+          <div class="organ-stage" data-organ="${p.organ || "blood"}" aria-hidden="true">${organImg(p)}<span class="organ-hint">Drag to turn</span></div>
           <span class="tag ${p.fasting ? "tag-amber" : "tag-green"}">${p.fasting ? "Fasting needed" : "No fasting"}</span>
-          <h1>${esc(p.name)}</h1><p class="lede">${esc(p.about)}</p>
+          <h1>${esc(p.name)}</h1>
+          ${p.organLabel ? `<p class="organ-line">Checks your <b>${esc(p.organLabel.toLowerCase())}</b></p>` : ""}<p class="lede">${esc(p.about)}</p>
           <div class="facts">
             <div><small>Parameters</small><b>${p.params}</b></div>
             <div><small>Report</small><b>${esc(p.tat)}</b></div>
@@ -274,7 +279,8 @@
           <div class="prose">
             <h2>Before your test</h2><p>${esc(p.prep)}</p>
             <h2>What it checks</h2><ul class="cols">${p.measures.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
-            <h2>Who should take it</h2><ul>${p.who.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+            <div class="fit-boxes"><div class="fit-box yes"><h2>${icon("check")}Who it is for</h2><ul>${p.who.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></div>
+            ${p.notFor ? `<div class="fit-box no"><h2>${icon("x")}What it is not for</h2><p>${esc(p.notFor.replace(/^Not for /, "").replace(/^./, (c) => c.toUpperCase()))}.</p><p class="muted">Not sure which test you need? Ask us on WhatsApp or check with your doctor.</p></div>` : ""}</div>
             <h2>How it works</h2><ul><li>Book a slot and share your address.</li><li>A trained phlebotomist visits with sealed, single-use kits.</li><li>Your sample is processed at an accredited partner lab.</li><li>The report reaches your account and email${p.tat ? `, usually ${p.tat.toLowerCase() === "same day" ? "the same day" : "within " + p.tat.toLowerCase()}` : ""}.</li></ul>
           </div>
           <p class="disclaimer">This information is general and not a diagnosis. Please discuss your results with a doctor.</p>
@@ -288,6 +294,7 @@
         </aside>
       </div>
       <section class="section-sm"><h2 class="h2" style="margin-bottom:18px">Often booked together</h2><div class="grid">${related.map(testCard).join("")}</div></section>`;
+      if ($("[data-organ]", detail) && !matchMedia("(prefers-reduced-motion: reduce)").matches) import(new URL("assets/js/organ-view.js", document.baseURI).href).catch(() => {});
     } else {
       document.title = `${p.name} — Medz`;
       const related = catalog.filter((x) => x.kind === p.kind && x.id !== p.id && x.cat === p.cat).concat(catalog.filter((x) => x.kind === p.kind && x.id !== p.id && x.img)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 4);

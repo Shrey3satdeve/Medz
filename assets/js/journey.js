@@ -9,6 +9,7 @@
 import * as THREE from "../vendor/three.module.min.js";
 import { RoomEnvironment } from "../vendor/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "../vendor/RoundedBoxGeometry.js";
+import { buildScooter, buildChibi, buildOrgan, clay } from "./clay.js";
 
 const host = document.querySelector("[data-journey]");
 if (host) { try { init(host); } catch (e) { console.warn("Medz journey unavailable:", e); } }
@@ -182,75 +183,84 @@ function init(host) {
   routeGeo.setDrawRange(0, 0); scene.add(route);
   const routeTotal = routeGeo.index.count;
 
-  /* ---------------- scooter + phlebotomist ---------------- */
+  /* ---------------- scooter + phlebotomist (clay toy style) ---------------- */
   const shirtTex = canvasTex(1024, 512, (x, w, h) => {
-    x.fillStyle = "#7b5cf5"; x.fillRect(0, 0, w, h);
-    txt(x, "medz", w * 0.75, h * 0.56, 800, 150, "#ffffff", "center");           // back
-    txt(x, "LAB TEAM", w * 0.75, h * 0.78, 700, 46, "#e6deff", "center");
-    logo(x, w * 0.25 - 40, h * 0.3, 80);                                          // front chest
+    x.fillStyle = "#8a6cff"; x.fillRect(0, 0, w, h);
+    txt(x, "medz", w * 0.75, h * 0.52, 800, 118, "#ffffff", "center");           // back
+    txt(x, "LAB TEAM", w * 0.75, h * 0.64, 700, 34, "#ece6ff", "center");
+    logo(x, w * 0.25 - 30, h * 0.4, 60);                                         // front chest
   });
   const boxTex = canvasTex(512, 512, (x, w, h) => {
-    x.fillStyle = "#ffffff"; x.fillRect(0, 0, w, h);
-    x.fillStyle = "#7b5cf5"; x.fillRect(0, 0, w, 70); x.fillRect(0, h - 40, w, 40);
-    logo(x, w / 2 - 150, 150, 100); txt(x, "medz", w / 2 + 70, 230, 800, 100, "#1b1530", "center");
-    txt(x, "Home sample kit", w / 2, 330, 700, 40, "#4b4466", "center");
-    txt(x, "Sealed  |  Single use", w / 2, 390, 600, 32, "#7b5cf5", "center");
+    x.fillStyle = "#fdfcff"; x.fillRect(0, 0, w, h);
+    logo(x, w / 2 - 150, 120, 100); txt(x, "medz", w / 2 + 62, 198, 800, 100, "#1b1530", "center");
+    txt(x, "Home sample kit", w / 2, 300, 700, 42, "#4b4466", "center");
+    rr(x, w / 2 - 150, 340, 300, 56, 28, "#ece6ff"); txt(x, "Sealed  |  Single use", w / 2, 378, 700, 28, "#6343e6", "center");
   });
-  const scooter = new THREE.Group();
-  const sBody = mat(C.white, { clearcoat: 1, roughness: 0.25 }), sAccent = mat(C.lilac, { clearcoat: 1, roughness: 0.25 }), tyre = mat(C.dark, { roughness: 0.8 });
-  const wheels = [];
-  [[-0.75], [0.8]].forEach(([x]) => { const wg = new THREE.Group(); const t = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.11, 14, 32), tyre); const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.16, 20), mat(0xcfd3dc, { metalness: 0.8, roughness: 0.3 })); hub.rotation.x = Math.PI / 2; wg.add(t, hub); wg.position.set(x, 0.41, 0); scooter.add(wg); wheels.push(wg); });
-  const deck = rbox(1.1, 0.16, 0.5, 0.07, sBody); deck.position.set(0.05, 0.55, 0); scooter.add(deck);
-  const rear = rbox(0.9, 0.5, 0.56, 0.2, sAccent); rear.position.set(-0.55, 0.78, 0); scooter.add(rear);
-  const seat = rbox(0.72, 0.12, 0.42, 0.06, mat(C.dark)); seat.position.set(-0.5, 1.08, 0); scooter.add(seat);
-  const front = rbox(0.28, 0.95, 0.46, 0.12, sBody); front.position.set(0.82, 0.95, 0); front.rotation.z = -0.25; scooter.add(front);
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 10), mat(0xcfd3dc, { metalness: 0.8 })); stem.position.set(0.95, 1.55, 0); stem.rotation.z = -0.25; scooter.add(stem);
-  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.8, 10), mat(C.dark)); bar.rotation.x = Math.PI / 2; bar.position.set(1.0, 1.78, 0); scooter.add(bar);
-  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff3c4 })); lamp.position.set(1.08, 1.45, 0); scooter.add(lamp);
-  const boxMats = [mat(C.white), new THREE.MeshStandardMaterial({ map: boxTex, roughness: 0.5 }), mat(C.lilac), mat(C.white), new THREE.MeshStandardMaterial({ map: boxTex, roughness: 0.5 }), mat(C.white)];
-  const kit = new THREE.Mesh(new RoundedBoxGeometry(0.66, 0.6, 0.62, 3, 0.06), boxMats); kit.position.set(-0.95, 1.45, 0); scooter.add(kit);
-
-  const rider = new THREE.Group();
-  const shirtM = new THREE.MeshStandardMaterial({ map: shirtTex, roughness: 0.75 });
-  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.31, 0.78, 32, 1), shirtM); torso.position.y = 1.62; rider.add(torso);
-  const shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.27, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(C.lilac, { roughness: 0.75 })); shoulders.position.y = 2.0; shoulders.scale.y = 0.45; rider.add(shoulders);
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.14, 12), mat(C.skin)); neck.position.y = 2.1; rider.add(neck);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 18), mat(C.skin, { roughness: 0.6 })); head.position.y = 2.33; rider.add(head);
-  const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.255, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.6), mat(C.white, { clearcoat: 1, roughness: 0.2 })); helmet.position.y = 2.36; rider.add(helmet);
-  const stripe = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 8, 32, Math.PI), mat(C.lilac)); stripe.rotation.set(0, Math.PI / 2, 0); stripe.position.y = 2.38; rider.add(stripe);
-  const visor = new THREE.Mesh(new THREE.SphereGeometry(0.235, 24, 12, -0.9, 1.8, 1.2, 0.7), mat(C.dark, { clearcoat: 1, roughness: 0.1 })); visor.position.set(0.02, 2.34, 0); visor.rotation.y = Math.PI / 2; rider.add(visor);
-  const pantsM = mat(0x3b3560, { roughness: 0.8 });
-  const hipL = new THREE.Group(), hipR = new THREE.Group();
-  [[hipL, 0.13], [hipR, -0.13]].forEach(([hip, z]) => {
-    hip.position.set(0, 1.25, z);
-    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.42, 6, 12), pantsM); thigh.position.y = -0.3; hip.add(thigh);
-    const shoe = rbox(0.26, 0.1, 0.14, 0.04, mat(C.white)); shoe.position.set(0.06, -0.62, 0); hip.add(shoe);
-    rider.add(hip);
-  });
-  const armL = new THREE.Group(), armR = new THREE.Group();
-  [[armL, 0.3], [armR, -0.3]].forEach(([arm, z]) => {
-    arm.position.set(0, 1.92, z);
-    const up = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.42, 6, 12), shirtM); up.position.y = -0.24; arm.add(up);
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), mat(C.skin)); hand.position.y = -0.52; arm.add(hand);
-    rider.add(arm);
-  });
-  const handKit = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.42, 0.42, 3, 0.05), boxMats); handKit.position.set(0.35, 1.05, -0.32); handKit.visible = false; rider.add(handKit);
-  shadow(scooter); shadow(rider);
+  const sc = buildScooter({ boxTex }); const scooter = sc.group; const wheels = sc.wheels;
+  const R = buildChibi({ shirtTex }); const rider = R.group;
+  const handKit = sc.kit.clone(); handKit.scale.setScalar(0.62); handKit.position.set(0.12, 0.5, -0.5); handKit.visible = false; rider.add(handKit);
   const vehicle = new THREE.Group(); vehicle.add(scooter, rider); scene.add(vehicle);
 
   function pose(mode) {
     if (mode === "ride") {
-      rider.position.set(-0.38, -0.12, 0); rider.rotation.set(0, 0, -0.08);
-      hipL.rotation.set(0, 0, 1.45); hipR.rotation.set(0, 0, 1.45); hipL.scale.y = hipR.scale.y = 1;
-      armL.rotation.set(0.25, 0, 1.15); armR.rotation.set(-0.25, 0, 1.15);
-      handKit.visible = false; kit.visible = true;
+      rider.position.set(-0.15, 0.72, 0); rider.rotation.set(0, 0, -0.2);
+      R.legs.forEach((l) => { l.hip.rotation.z = 1.0; l.knee.rotation.z = -0.8; });
+      R.arms.forEach((a, i) => { a.rotation.set((i ? -1 : 1) * 0.1, 0, 1.63); });
+      handKit.visible = false; sc.kit.visible = true;
     } else {
       rider.rotation.set(0, 0, 0);
-      hipL.rotation.set(0, 0, 0); hipR.rotation.set(0, 0, 0); hipL.scale.y = hipR.scale.y = 1.95;
-      armL.rotation.set(0, 0, 0.15); armR.rotation.set(0, 0, 0.55);
-      handKit.visible = true; kit.visible = false;
+      R.legs.forEach((l) => { l.hip.rotation.z = 0; l.knee.rotation.z = 0; });
+      R.arms[0].rotation.set(0.15, 0, 0.1); R.arms[1].rotation.set(-0.5, 0, 0.35);
+      handKit.visible = true; sc.kit.visible = false;
     }
   }
+
+  // the customer, waiting inside the door
+  const cust = buildChibi({ shirt: 0x58c4a0, helmet: false, pants: 0x3b4a7a });
+  cust.group.scale.setScalar(1.05); cust.group.rotation.y = -Math.PI / 2; cust.group.visible = false; scene.add(cust.group);
+
+  // street lamps and puffy clouds
+  const lampPole = clay(0xffffff, { roughness: 0.4 }), lampHead = clay(C.lilac, { roughness: 0.3, clearcoat: 1 });
+  for (let x = 2; x < 26; x += 7) {
+    const l = new THREE.Group();
+    const pole = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 2.6, 6, 14), lampPole); pole.position.y = 1.35; l.add(pole);
+    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.5, 6, 12), lampPole); arm.rotation.x = Math.PI / 2; arm.position.set(0, 2.68, 0.25); l.add(arm);
+    const hd = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), lampHead); hd.scale.set(1, 0.7, 1.3); hd.position.set(0, 2.62, 0.52); l.add(hd);
+    l.position.set(x, 0, -2.05); scene.add(shadow(l));
+  }
+  const cloudM = clay(0xffffff, { roughness: 0.6, clearcoat: 0.1 }), clouds = [];
+  [[-4, 7.5, -9], [6, 8.5, -11], [15, 7.8, -10], [24, 9, -12], [33, 8, -9]].forEach(([x, y, z], i) => {
+    const c = new THREE.Group(); [[0, 0, 0.9], [0.9, -0.15, 0.65], [-0.9, -0.2, 0.6], [0.35, 0.35, 0.6]].forEach(([a, b2, r]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), cloudM); m.position.set(a, b2, 0); m.scale.z = 0.7; c.add(m); });
+    c.position.set(x, y, z); c.userData.x0 = x; c.userData.k = 0.15 + i * 0.03; scene.add(c); clouds.push(c);
+  });
+
+  // hero: floating notification chips and little clay props around the first phone
+  function chip(draw) {
+    const g = new THREE.Group();
+    const base = rbox(1.86, 0.7, 0.12, 0.16, mat(C.white, { roughness: 0.3, clearcoat: 0.8 })); g.add(base);
+    const t = canvasTex(560, 210, draw);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(1.76, 0.66), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false })); face.position.z = 0.065; g.add(face);
+    return shadow(g);
+  }
+  const chipA = chip((x, w, h) => { x.clearRect(0, 0, w, h);
+    x.beginPath(); x.arc(84, 105, 50, 0, Math.PI * 2); x.fillStyle = "#ece6ff"; x.fill(); logo(x, 56, 77, 56);
+    txt(x, "Phlebotomist assigned", 154, 92, 800, 32, "#1b1530"); txt(x, "Arriving in 18 min", 154, 140, 600, 28, "#6343e6"); });
+  const chipB = chip((x, w, h) => { x.clearRect(0, 0, w, h);
+    check(x, 84, 105, 46, "#0f7f58");
+    txt(x, "Report ready", 154, 92, 800, 34, "#1b1530"); txt(x, "All values normal", 154, 140, 600, 28, "#0f7f58"); });
+  const propDrop = buildOrgan("blood", 1.0), propHeart = buildOrgan("heart", 0.85);
+  const hero = new THREE.Group(); hero.add(chipA, chipB, propDrop, propHeart); scene.add(hero);
+  function placeHero() {
+    if (portrait) {
+      chipA.position.set(-7.95, 2.95, 0.6); chipB.position.set(-5.95, 0.85, 0.7); chipA.userData.s = chipB.userData.s = 0.7;
+      propDrop.position.set(-5.55, 3.75, -1.1); propHeart.position.set(-8.45, 1.15, -1.1); propDrop.userData.s = 0.62; propHeart.userData.s = 0.62;
+    } else {
+      chipA.position.set(-8.75, 3.25, 0.6); chipB.position.set(-8.55, 0.95, 0.7); chipA.userData.s = chipB.userData.s = 0.95;
+      propDrop.position.set(-5.55, 3.85, -1.5); propHeart.position.set(-5.5, 0.55, -1.5); propDrop.userData.s = 0.62; propHeart.userData.s = 0.62;
+    }
+    chipA.userData.y = chipA.position.y; chipB.userData.y = chipB.position.y;
+  }
+
 
   /* ---------------- camera path ---------------- */
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -260,9 +270,9 @@ function init(host) {
   let portrait = false;
   function keysA() {
     return [
-      { p: 0.0, pos: portrait ? V(-7, -0.2, 7.6) : V(-7.9, 2.0, 6.0), look: portrait ? V(-7, -0.55, 0) : V(-9.2, 2.0, 0) },
-      { p: 0.09, pos: V(-7, 1.55, 6.3), look: V(-7, 1.25, 0) },
-      { p: 0.27, pos: V(-7, 1.55, 6.3), look: V(-7, 1.25, 0) },
+      { p: 0.0, pos: portrait ? V(-7, 0.5, 5.7) : V(-7.9, 2.0, 6.4), look: portrait ? V(-7, 0.32, 0) : V(-9.2, 2.0, 0) },
+      { p: 0.09, pos: portrait ? V(-7, 1.2, 6.0) : V(-7, 1.55, 6.3), look: portrait ? V(-7, 1.0, 0) : V(-7, 1.25, 0) },
+      { p: 0.27, pos: portrait ? V(-7, 1.2, 6.0) : V(-7, 1.55, 6.3), look: portrait ? V(-7, 1.0, 0) : V(-7, 1.25, 0) },
       { p: 0.36, ...follow(X0) },
     ];
   }
@@ -288,7 +298,7 @@ function init(host) {
     camera.aspect = w / h;
     portrait = camera.aspect < 0.9;
     camera.fov = portrait ? 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(21)) * 0.9 / camera.aspect) * 180 / Math.PI : 40;
-    camera.updateProjectionMatrix();
+    camera.updateProjectionMatrix(); placeHero();
     if (REDUCE) draw(0, 0);
   }
   new ResizeObserver(resize).observe(host);
@@ -304,26 +314,40 @@ function init(host) {
     phone1.rotation.y = Math.sin(t * 0.6) * 0.06 * (1 - sm(0.05, 0.12, p)) - 0.12 * (1 - sm(0, 0.09, p));
     phone1.position.y = 2.0 + Math.sin(t * 1.2) * 0.04;
     phone2.position.y = 2.2 + Math.sin(t * 1.2 + 1) * 0.04;
+    const hk = 1 - sm(0.01, 0.07, p);
+    hero.visible = hk > 0.001;
+    if (hero.visible) {
+      const e = Math.max(0.001, hk);
+      chipA.scale.setScalar(e * chipA.userData.s); chipB.scale.setScalar(e * chipB.userData.s);
+      chipA.position.y = chipA.userData.y + Math.sin(t * 1.4) * 0.06; chipB.position.y = chipB.userData.y + Math.sin(t * 1.4 + 2) * 0.06;
+      chipA.rotation.set(0.05, 0.22 + Math.sin(t * 0.8) * 0.05, -0.04); chipB.rotation.set(0.05, -0.18 + Math.sin(t * 0.8 + 1) * 0.05, 0.03);
+      propDrop.rotation.y = t * 0.7; propDrop.scale.setScalar(e * propDrop.userData.s); propHeart.rotation.y = -t * 0.6; propHeart.scale.setScalar(e * propHeart.userData.s * (1 + Math.sin(t * 5) * 0.03));
+    }
+    clouds.forEach((c) => (c.position.x = c.userData.x0 + Math.sin(t * c.userData.k) * 0.8));
     // scooter travel
     const ride = sm(RIDE[0], RIDE[1], p);
     const prev = sx.v; sx.v = X0 + (X1 - X0) * ride;
     vehicle.position.set(sx.v, 0, 0.75);
-    wheels.forEach((w) => (w.rotation.z -= (sx.v - prev) / 0.4));
+    wheels.forEach((w) => (w.rotation.z -= (sx.v - prev) / 0.42));
     const moving = Math.abs(sx.v - prev) > 0.0005;
     scooter.position.y = moving ? Math.abs(Math.sin(t * 18)) * 0.015 : 0;
     // arrival: park, walk to the door with the kit
     const walk = sm(0.76, 0.86, p);
     if (walk > 0.001) {
       pose("stand");
-      const from = V(X1 + 0.2, 0, 0.25), to = V(27.9, 0, -1.55);
+      const from = V(X1 + 0.2, 0, 0.25), to = V(27.35, 0, -1.6);
       const pos = from.clone().lerp(to, walk);
       rider.position.set(pos.x - sx.v, 0, pos.z - 0.75);
       rider.rotation.y = walk < 0.98 ? Math.atan2(-(to.z - from.z), to.x - from.x) : Math.PI / 2;
       const step = Math.sin(walk * 40) * 0.5 * (walk < 0.98 ? 1 : 0);
-      hipL.rotation.z = step; hipR.rotation.z = -step;
+      R.legs[0].hip.rotation.z = step; R.legs[1].hip.rotation.z = -step;
+      R.arms[0].rotation.z = 0.1 - step * 0.5;
       rider.position.y = Math.abs(Math.sin(walk * 40)) * 0.03;
     } else pose("ride");
     // door opens at arrival
+    const open = sm(0.85, 0.9, p);
+    cust.group.visible = open > 0.02;
+    if (cust.group.visible) { cust.group.position.set(28.15, 0.18, -2.95 + open * 0.5); R.headG.rotation.z = 0; cust.arms[0].rotation.set(0, 0, open > 0.95 ? 2.6 + Math.sin(t * 6) * 0.25 : 0.1); }
     door.rotation.y = -sm(0.85, 0.9, p) * 1.2; door.position.x = 0.6 - sm(0.85, 0.9, p) * 0.32; door.position.z = 1.62 + sm(0.85, 0.9, p) * 0.28;
     // route + pin
     routeGeo.setDrawRange(0, Math.floor(routeTotal * sm(0.27, RIDE[1] + 0.12, p) / 3) * 3);

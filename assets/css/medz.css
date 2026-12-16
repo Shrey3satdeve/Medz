@@ -548,3 +548,53 @@ h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; 
   .journey .story-cap p { font-size: clamp(2rem, 9.5vw, 2.8rem); }
 }
 @media (prefers-reduced-motion: reduce) { .journey { height: auto; } .journey .story-sticky { position: relative; height: 100svh; } }
+
+/* ---------- organ art on test cards (clay 3D renders) ---------- */
+.tcard-art { position: relative; height: 128px; margin: -6px -6px 4px; border-radius: 18px; background: radial-gradient(120% 120% at 70% 30%, #fff 0%, #f3eeff 55%, #e9e1ff 100%); display: flex; align-items: flex-start; justify-content: space-between; padding: 12px; overflow: hidden; }
+.tcard-art .organ { position: absolute; right: 8px; bottom: 4px; width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 14px 14px rgba(70, 40, 160, .18)); transition: transform .5s var(--ease); }
+@media (hover: hover) { .tcard:hover .tcard-art .organ { transform: translateY(-4px) rotate(-4deg) scale(1.05); } }
+.organ-pill { position: relative; z-index: 1; order: 2; align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--lilac-700, #5b3fd9); background: rgba(255,255,255,.85); border: 1px solid #e3dafe; padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
+.tcard-art .tag { position: relative; z-index: 1; }
+.tcard-art { flex-direction: column; justify-content: space-between; align-items: flex-start; }
+.fit { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); margin: 2px 0 2px; }
+.fit li { display: flex; gap: 8px; align-items: flex-start; }
+.fit .i { width: 16px; height: 16px; flex: none; margin-top: 1px; border-radius: 50%; padding: 2px; }
+.fit .yes .i { color: #0f7f58; background: #e5f6ee; }
+.fit .no .i { color: #b4233a; background: #fde8ec; }
+.fit b { color: var(--ink); font-weight: 700; }
+.pkg { position: relative; }
+.pkg .pkg-art { position: absolute; top: 10px; right: 10px; width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(70,40,160,.16)); pointer-events: none; }
+.pkg h3, .pkg .count { padding-right: 92px; }
+
+/* live organ on the test page */
+.organ-stage { position: relative; height: 240px; border-radius: 28px; margin-bottom: 20px; background: radial-gradient(90% 110% at 50% 35%, #fff 0%, #f1ebff 60%, #e5dcff 100%); overflow: hidden; cursor: grab; display: grid; place-items: center; }
+.organ-stage.grabbed { cursor: grabbing; }
+.organ-stage > img.organ { width: 180px; height: 180px; object-fit: contain; transition: opacity .4s; }
+.organ-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+.organ-stage.live canvas { opacity: 1; }
+.organ-stage.live > img.organ { opacity: 0; }
+.organ-hint { position: absolute; left: 14px; bottom: 12px; font-size: 12px; font-weight: 600; color: var(--ink-3); background: rgba(255,255,255,.8); padding: 4px 10px; border-radius: 999px; }
+.organ-line { font-size: 16px; color: var(--ink-2); margin-top: -4px; }
+.organ-line b { color: var(--lilac-700, #5b3fd9); }
+.fit-boxes { display: grid; gap: 14px; margin-top: 26px; }
+@media (min-width: 720px) { .fit-boxes { grid-template-columns: 1fr 1fr; } }
+.fit-box { border-radius: 20px; padding: 18px 20px; border: 1px solid var(--line); }
+.fit-box h2 { display: flex; align-items: center; gap: 8px; margin-top: 0 !important; font-size: 1.1rem; }
+.fit-box h2 .i { width: 22px; height: 22px; border-radius: 50%; padding: 3px; }
+.fit-box.yes { background: #f3fbf7; border-color: #cdeedd; } .fit-box.yes h2 .i { color: #0f7f58; background: #d5f1e4; }
+.fit-box.no { background: #fff6f7; border-color: #f8d6dc; } .fit-box.no h2 .i { color: #b4233a; background: #fbdde3; }
+.fit-box ul { margin-top: 8px; } .fit-box p { margin-top: 8px; }
+@media (max-width: 640px) { .organ-stage { height: 210px; } .tcard-art { height: 116px; } .tcard-art .organ { width: 118px; height: 118px; } }
+/* phone hero: compact text so the 3D phone and its chips get the top half */
+@media (max-width: 900px) and (orientation: portrait) {
+  .journey-scrim { background: linear-gradient(0deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.92) 40%, rgba(255,255,255,0) 54%); }
+  .journey-hero { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .journey-hero .loc-pill { font-size: 13px; padding: 5px 11px; }
+  .journey-hero .h1 { font-size: clamp(2rem, 9vw, 2.6rem); margin-top: 10px; }
+  .journey-hero .lede { margin: 10px 0 16px; font-size: 15px; line-height: 1.5; }
+  .journey-hero .hero-points { margin-top: 14px; gap: 6px 14px; font-size: 13.5px; }
+}
+@media (max-width: 900px) and (orientation: portrait) and (max-height: 760px) {
+  .journey-hero .hero-points { display: none; }
+  .journey-hero .lede { font-size: 14.5px; }
+}
