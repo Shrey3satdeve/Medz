@@ -1,944 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lab Testing Services - Medz | NABL Accredited Labs</title>
-    <meta name="description" content="Book 500+ lab tests online with home sample collection. NABL accredited labs, digital reports within 24 hours. Trusted by 10,000+ customers.">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <style>
-        :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --secondary: #06b6d4;
-            --accent: #8b5cf6;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --dark: #0f172a;
-            --dark-light: #1e293b;
-            --gray: #64748b;
-            --white: #ffffff;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--dark);
-            color: var(--white);
-            line-height: 1.7;
-        }
-
-        /* Navigation */
-        .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1rem 5%;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(20px);
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--primary);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--white);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 120px 5% 80px;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
-        }
-
-        .hero-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            width: 100%;
-        }
-
-        .hero-text h1 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-text h1 span {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-text p {
-            font-size: clamp(1rem, 2vw, 1.2rem);
-            color: var(--gray);
-            margin-bottom: 2rem;
-        }
-
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 1rem 2rem;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: var(--white);
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 1rem 2rem;
-            background: transparent;
-            color: var(--white);
-            border: 2px solid var(--primary);
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        .btn-secondary:hover {
-            background: var(--primary);
-        }
-
-        .hero-image {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-image img {
-            width: 100%;
-            max-width: 500px;
-            height: auto;
-            border-radius: 20px;
-            object-fit: cover;
-        }
-
-        /* Stats */
-        .stats-bar {
-            display: flex;
-            gap: 2rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: clamp(1.8rem, 3vw, 2.5rem);
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .stat-label {
-            color: var(--gray);
-            font-size: 0.85rem;
-        }
-
-        /* Section Styles */
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            padding: 0 1rem;
-        }
-
-        .section-title h2 {
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .section-title p {
-            color: var(--gray);
-            font-size: clamp(0.9rem, 2vw, 1.1rem);
-        }
-
-        /* Features Section */
-        .features {
-            padding: 80px 5%;
-            background: var(--dark-light);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            background: var(--dark);
-            padding: 2rem;
-            border-radius: 20px;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            transition: all 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
-        }
-
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .feature-card p {
-            color: var(--gray);
-            font-size: 0.95rem;
-        }
-
-        /* Tests Section */
-        .tests-section {
-            padding: 80px 5%;
-        }
-
-        .tests-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .test-card {
-            background: linear-gradient(135deg, var(--dark-light), var(--dark));
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid rgba(99, 102, 241, 0.1);
-            transition: all 0.3s;
-        }
-
-        .test-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
-        }
-
-        .test-image {
-            height: 180px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .test-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s;
-        }
-
-        .test-card:hover .test-image img {
-            transform: scale(1.1);
-        }
-
-        .test-info {
-            padding: 1.5rem;
-        }
-
-        .test-category {
-            font-size: 0.75rem;
-            color: var(--primary);
-            font-weight: 600;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-        }
-
-        .test-name {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .test-desc {
-            color: var(--gray);
-            font-size: 0.85rem;
-            margin-bottom: 1rem;
-        }
-
-        .book-test {
-            width: 100%;
-            padding: 0.8rem;
-            background: var(--primary);
-            border: none;
-            border-radius: 12px;
-            color: white;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .book-test:hover {
-            background: var(--primary-dark);
-        }
-
-        /* How It Works */
-        .how-it-works {
-            padding: 80px 5%;
-            background: var(--dark-light);
-        }
-
-        .steps-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .step {
-            text-align: center;
-            position: relative;
-        }
-
-        .step-number {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin: 0 auto 1.5rem;
-        }
-
-        .step h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .step p {
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
-        /* Packages Section */
-        .packages {
-            padding: 80px 5%;
-        }
-
-        .packages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .package-card {
-            background: linear-gradient(135deg, var(--dark-light), var(--dark));
-            border-radius: 24px;
-            padding: 2.5rem;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .package-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-        }
-
-        .package-card.featured {
-            border-color: var(--primary);
-            border-width: 2px;
-        }
-
-        .package-card.featured::before {
-            content: 'MOST POPULAR';
-            position: absolute;
-            top: 20px;
-            right: -35px;
-            background: var(--primary);
-            color: white;
-            padding: 0.3rem 3rem;
-            font-size: 0.7rem;
-            font-weight: 700;
-            transform: rotate(45deg);
-        }
-
-        .package-name {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .package-tests {
-            color: var(--gray);
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-        }
-
-        .package-features {
-            list-style: none;
-            margin-bottom: 2rem;
-        }
-
-        .package-features li {
-            padding: 0.5rem 0;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .package-features li i {
-            color: var(--success);
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--dark);
-            padding: 60px 5% 30px;
-            text-align: center;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--gray);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: var(--primary);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 2rem;
-            color: var(--gray);
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 992px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 2rem;
-            }
-
-            .hero-image {
-                order: -1;
-            }
-
-            .hero-image img {
-                max-width: 350px;
-            }
-
-            .btn-group {
-                justify-content: center;
-            }
-
-            .stats-bar {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .navbar {
-                padding: 1rem 4%;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 70px;
-                left: 0;
-                right: 0;
-                background: var(--dark-light);
-                flex-direction: column;
-                padding: 2rem;
-                gap: 1.5rem;
-                transform: translateY(-150%);
-                transition: transform 0.3s ease;
-                text-align: center;
-            }
-
-            .nav-links.active {
-                transform: translateY(0);
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .hero {
-                padding: 100px 4% 60px;
-            }
-
-            .hero-text h1 {
-                font-size: 1.8rem;
-            }
-
-            .btn-primary, .btn-secondary {
-                padding: 0.8rem 1.5rem;
-                font-size: 0.9rem;
-            }
-
-            .tests-grid {
-                grid-template-columns: 1fr;
-                max-width: 400px;
-                margin: 0 auto;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .packages-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .steps-container {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .stats-bar {
-                gap: 1.5rem;
-            }
-
-            .stat-number {
-                font-size: 1.5rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-image img {
-                max-width: 280px;
-            }
-
-            .section-title h2 {
-                font-size: 1.5rem;
-            }
-
-            .package-card {
-                padding: 1.5rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab tests at home — Medz</title>
+<meta name="description" content="Book blood tests and health checkups with free home sample collection. Reports usually within 24 hours.">
+<link rel="canonical" href="https://medz.vercel.app/lab-tests.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Medz">
+<meta property="og:title" content="Lab tests at home — Medz">
+<meta property="og:description" content="Book blood tests and health checkups with free home sample collection. Reports usually within 24 hours.">
+<meta property="og:url" content="https://medz.vercel.app/lab-tests.html">
+<meta property="og:image" content="https://medz.vercel.app/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/medz.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <a href="index.html" class="logo">Medz</a>
-        <button class="mobile-menu-btn" onclick="toggleMenu()">
-            <i class="fas fa-bars"></i>
-        </button>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="lab-tests.html" class="active">Lab Tests</a></li>
-            <li><a href="petcare.html">PetCare</a></li>
-            <li><a href="pharma.html">Pharma</a></li>
-            <li><a href="login.html">Login</a></li>
-        </ul>
-    </nav>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Medz home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#7b5cf5"/><g transform="rotate(-35 16 16)"><rect x="6" y="11.5" width="20" height="9" rx="4.5" fill="#fff"/><path d="M16 11.5h5.5a4.5 4.5 0 0 1 0 9H16z" fill="#d6c9fe"/></g></svg>medz</a>
+  <nav class="nav" aria-label="Main"><a href="lab-tests.html" aria-current="page">Lab tests</a><a href="lab-tests.html#packages">Health packages</a><a href="index.html#how">How it works</a><a href="contact.html">Help</a></nav>
+  <form class="header-search" role="search" data-global-search>
+    <svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg><label class="sr-only" for="hs">Search Medz</label>
+    <input id="hs" type="search" placeholder="Search tests, e.g. CBC" autocomplete="off">
+  </form>
+  <div class="header-actions">
+    <a class="header-link" href="login.html" data-auth-link>Log in</a>
+    <button class="cart-btn" type="button" data-open-cart aria-label="Cart"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#shopping-bag"></use></svg><span>Cart</span><span class="cart-count" data-cart-count>0</span></button>
+    <button class="icon-btn menu-btn" type="button" data-open-menu aria-label="Open menu"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg></button>
+  </div>
+</div></header>
+<div class="sheet-scrim"></div>
+<nav class="mnav" aria-label="Menu" inert>
+  <div class="mnav-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#7b5cf5"/><g transform="rotate(-35 16 16)"><rect x="6" y="11.5" width="20" height="9" rx="4.5" fill="#fff"/><path d="M16 11.5h5.5a4.5 4.5 0 0 1 0 9H16z" fill="#d6c9fe"/></g></svg>medz</a><button class="icon-btn" data-close aria-label="Close menu"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button></div>
+  <form class="searchbar" role="search" data-global-search style="margin-bottom:10px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg><input type="search" placeholder="Search tests, e.g. CBC" aria-label="Search Medz"></form>
+  <a class="mlink" href="lab-tests.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#test-tube"></use></svg>Lab tests</a><a class="mlink" href="lab-tests.html#packages"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clipboard-list"></use></svg>Health packages</a><a class="mlink" href="index.html#how"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#route"></use></svg>How it works</a><a class="mlink" href="contact.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#life-buoy"></use></svg>Help</a>
+  <a class="mlink" href="profile.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"></use></svg>My bookings</a>
+  <div class="mnav-small"><a href="about.html">About Medz</a><a href="contact.html">Help and contact</a><a href="login.html" data-auth-link>Log in</a></div>
+</nav>
+<nav class="tabbar" aria-label="Quick links">
+  <a href="index.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#house"></use></svg><span>Home</span></a>
+  <a href="lab-tests.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#test-tube"></use></svg><span>Tests</span></a>
+  <a href="lab-tests.html#packages"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clipboard-list"></use></svg><span>Packages</span></a>
+  <button type="button" data-open-cart aria-label="Cart"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#shopping-bag"></use></svg><span>Cart</span><span class="cart-count" data-cart-count hidden>0</span></button>
+  <a href="profile.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"></use></svg><span>Account</span></a>
+</nav>
+<aside class="drawer" aria-label="Cart" inert>
+  <div class="drawer-head"><h2 class="h3">Your cart</h2><button class="icon-btn" data-close aria-label="Close cart"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button></div>
+  <div class="drawer-body"></div>
+  <div class="drawer-foot" hidden></div>
+</aside>
+<main id="main">
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-text" data-aos="fade-right">
-                <h1>Advanced <span>Lab Testing</span> Services at Your Doorstep</h1>
-                <p>Book 500+ diagnostic tests with home sample collection. Get accurate reports from NABL accredited labs within 24-48 hours.</p>
-                <div class="btn-group">
-                    <a href="#packages" class="btn-primary">
-                        <i class="fas fa-flask"></i> Book a Test
-                    </a>
-                    <a href="#tests" class="btn-secondary">
-                        <i class="fas fa-list"></i> View All Tests
-                    </a>
-                </div>
-                
-                <div class="stats-bar">
-                    <div class="stat-item">
-                        <div class="stat-number">500+</div>
-                        <div class="stat-label">Tests Available</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">24Hr</div>
-                        <div class="stat-label">Quick Reports</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">99.9%</div>
-                        <div class="stat-label">Accuracy Rate</div>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-image" data-aos="fade-left">
-                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=500&h=500&fit=crop" alt="Lab Testing">
-            </div>
-        </div>
-    </section>
+<div data-catalog>
+<section class="page-hero"><div class="wrap">
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Lab tests</span></nav>
+    <h1 class="h1">Lab tests at home</h1>
+    <p class="lede">Choose a test, pick a time, and a trained phlebotomist comes to you. Free collection, reports usually within 24 hours.</p>
+    <form class="searchbar" onsubmit="event.preventDefault();document.getElementById('catalog').scrollIntoView({behavior:'smooth'})"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg><label class="sr-only" for="ps">Search tests</label><input id="ps" type="search" placeholder="Search CBC, thyroid, HbA1c, vitamin D" data-search autocomplete="off"></form>
+    <ul class="hero-points"><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>Free home collection</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>Slots from 6 am</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>Pay after collection</li></ul>
+  </div>
+  <div class="page-art"><img src="assets/img/tube.webp" alt="" width="343" height="892" style="height:100%;width:auto;margin:auto;animation:drift 7s ease-in-out infinite"></div>
+</div></section>
 
-    <!-- Features -->
-    <section class="features">
-        <div class="section-title" data-aos="fade-up">
-            <h2>Why Choose Our Lab Services?</h2>
-            <p>Experience world-class diagnostics with cutting-edge technology</p>
-        </div>
-        
-        <div class="features-grid">
-            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="feature-icon">
-                    <i class="fas fa-home"></i>
-                </div>
-                <h3>Free Home Sample Collection</h3>
-                <p>Our certified phlebotomists visit your home at your preferred time. No extra charges.</p>
-            </div>
-            
-            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="feature-icon">
-                    <i class="fas fa-certificate"></i>
-                </div>
-                <h3>NABL & ISO Certified Labs</h3>
-                <p>All tests processed in NABL accredited and ISO 15189 certified laboratories.</p>
-            </div>
-            
-            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="feature-icon">
-                    <i class="fas fa-clock"></i>
-                </div>
-                <h3>Reports in 24 Hours</h3>
-                <p>Get your digital reports within 24 hours. Critical reports available within 6 hours.</p>
-            </div>
-            
-            <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
-                <div class="feature-icon">
-                    <i class="fas fa-user-md"></i>
-                </div>
-                <h3>Free Doctor Consultation</h3>
-                <p>Get free post-report consultation with experienced doctors to understand results.</p>
-            </div>
-        </div>
-    </section>
+<section class="section-sm" id="catalog"><div class="wrap">
+  <div class="toolbar" role="group" aria-label="Filter tests"><button class="chip" data-filter="All" aria-pressed="true">All</button><button class="chip" data-filter="Blood" aria-pressed="false">Blood</button><button class="chip" data-filter="Heart" aria-pressed="false">Heart</button><button class="chip" data-filter="Diabetes" aria-pressed="false">Diabetes</button><button class="chip" data-filter="Thyroid" aria-pressed="false">Thyroid</button><button class="chip" data-filter="Liver" aria-pressed="false">Liver</button><button class="chip" data-filter="Kidney" aria-pressed="false">Kidney</button><button class="chip" data-filter="Vitamins" aria-pressed="false">Vitamins</button><button class="chip" data-filter="Urine" aria-pressed="false">Urine</button><button class="chip" data-filter="Imaging" aria-pressed="false">Imaging</button></div>
+  <p class="results-note" data-results aria-live="polite"></p>
+  <div class="grid" data-grid="test" data-reveal-kids></div>
+</div></section>
+</div>
 
-    <!-- Tests Section -->
-    <section class="tests-section" id="tests">
-        <div class="section-title" data-aos="fade-up">
-            <h2>Popular Lab Tests</h2>
-            <p>Comprehensive diagnostic tests for complete health checkup</p>
-        </div>
-        
-        <div class="tests-grid">
-            <div class="test-card" data-aos="fade-up">
-                <div class="test-image">
-                    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=400&h=250&fit=crop" alt="Blood Test">
-                </div>
-                <div class="test-info">
-                    <div class="test-category">Blood Test</div>
-                    <div class="test-name">Complete Blood Count (CBC)</div>
-                    <div class="test-desc">Measures red blood cells, white blood cells, hemoglobin and platelets</div>
-                    <button class="book-test"><i class="fas fa-calendar-check"></i> Book Test</button>
-                </div>
-            </div>
-            
-            <div class="test-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="test-image">
-                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=250&fit=crop" alt="Lipid Profile">
-                </div>
-                <div class="test-info">
-                    <div class="test-category">Heart Health</div>
-                    <div class="test-name">Lipid Profile</div>
-                    <div class="test-desc">Measures cholesterol levels including HDL, LDL and triglycerides</div>
-                    <button class="book-test"><i class="fas fa-calendar-check"></i> Book Test</button>
-                </div>
-            </div>
-            
-            <div class="test-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="test-image">
-                    <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=400&h=250&fit=crop" alt="Liver Function">
-                </div>
-                <div class="test-info">
-                    <div class="test-category">Liver Health</div>
-                    <div class="test-name">Liver Function Test (LFT)</div>
-                    <div class="test-desc">Checks liver enzymes, proteins and bilirubin levels</div>
-                    <button class="book-test"><i class="fas fa-calendar-check"></i> Book Test</button>
-                </div>
-            </div>
-            
-            <div class="test-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="test-image">
-                    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=400&h=250&fit=crop" alt="Kidney Function">
-                </div>
-                <div class="test-info">
-                    <div class="test-category">Kidney Health</div>
-                    <div class="test-name">Kidney Function Test (KFT)</div>
-                    <div class="test-desc">Measures creatinine, urea and electrolyte levels</div>
-                    <button class="book-test"><i class="fas fa-calendar-check"></i> Book Test</button>
-                </div>
-            </div>
-            
-            <div class="test-card" data-aos="fade-up" data-aos-delay="400">
-                <div class="test-image">
-                    <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=400&h=250&fit=crop" alt="Thyroid Profile">
-                </div>
-                <div class="test-info">
-                    <div class="test-category">Thyroid</div>
-                    <div class="test-name">Thyroid Profile (T3, T4, TSH)</div>
-                    <div class="test-desc">Complete thyroid hormone analysis for thyroid function</div>
-                    <button class="book-test"><i class="fas fa-calendar-check"></i> Book Test</button>
-                </div>
-            </div>
-            
-            <div class="test-card" data-aos="fade-up" data-aos-delay="500">
-                <div class="test-image">
-                    <img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?w=400&h=250&fit=crop" alt="Diabetes Panel">
-                </div>
-                <div class="test-info">
-                    <div class="test-category">Diabetes</div>
-                    <div class="test-name">Diabetes Panel (HbA1c + Glucose)</div>
-                    <div class="test-desc">Complete diabetes screening with fasting glucose and HbA1c</div>
-                    <button class="book-test"><i class="fas fa-calendar-check"></i> Book Test</button>
-                </div>
-            </div>
-            
-            <div class="test-card" data-aos="fade-up" data-aos-delay="600">
-                <div class="test-image">
-                    <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&h=250&fit=crop" alt="Vitamin Test">
-                </div>
-                <div class="test-info">
-                    <div class="test-category">Vitamins</div>
-                    <div class="test-name">Vitamin D & B12</div>
-                    <div class="test-desc">Essential vitamin levels test for bone and nerve health</div>
-                    <button class="book-test"><i class="fas fa-calendar-check"></i> Book Test</button>
-                </div>
-            </div>
-            
-            <div class="test-card" data-aos="fade-up" data-aos-delay="700">
-                <div class="test-image">
-                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=400&h=250&fit=crop" alt="X-Ray">
-                </div>
-                <div class="test-info">
-                    <div class="test-category">Imaging</div>
-                    <div class="test-name">Chest X-Ray</div>
-                    <div class="test-desc">Digital X-ray imaging for chest and lung examination</div>
-                    <button class="book-test"><i class="fas fa-calendar-check"></i> Book Test</button>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="section soft" id="packages"><div class="wrap">
+  <div class="section-head"><div><h2 class="h2">Health checkup packages</h2><p>All packages need 10–12 hours of fasting. Book a morning slot.</p></div></div>
+  <div class="pkgs" data-grid="pkg" data-static="1" data-reveal-kids></div>
+</div></section>
 
-    <!-- How It Works -->
-    <section class="how-it-works">
-        <div class="section-title" data-aos="fade-up">
-            <h2>How It Works</h2>
-            <p>Simple 4-step process to book your test</p>
-        </div>
-        
-        <div class="steps-container">
-            <div class="step" data-aos="fade-up">
-                <div class="step-number">1</div>
-                <h4>Select Test</h4>
-                <p>Choose from 500+ tests or health packages</p>
-            </div>
-            <div class="step" data-aos="fade-up" data-aos-delay="100">
-                <div class="step-number">2</div>
-                <h4>Book Slot</h4>
-                <p>Pick your preferred date and time</p>
-            </div>
-            <div class="step" data-aos="fade-up" data-aos-delay="200">
-                <div class="step-number">3</div>
-                <h4>Sample Collection</h4>
-                <p>Our phlebotomist visits your home</p>
-            </div>
-            <div class="step" data-aos="fade-up" data-aos-delay="300">
-                <div class="step-number">4</div>
-                <h4>Get Reports</h4>
-                <p>Receive digital reports on email/app</p>
-            </div>
-        </div>
-    </section>
+<section class="story" data-story-section aria-label="What happens to your sample">
+  <div class="story-sticky">
+    <div class="scene" data-scene="blood" data-story></div>
+    <div class="story-cap" data-show="0.02,0.3"><p>One small sample.</p><span>Collected at home by a trained phlebotomist.</span></div>
+    <div class="story-cap" data-show="0.4,0.62"><p>Millions of cells in every drop.</p><span>Processed at NABL-accredited partner labs.</span></div>
+    <div class="story-cap" data-show="0.74,1.2"><p>Answers in about a day.</p><span>Your report arrives on your phone and email.</span></div>
+    <div class="story-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
 
-    <!-- Health Packages -->
-    <section class="packages" id="packages">
-        <div class="section-title" data-aos="fade-up">
-            <h2>Popular Health Packages</h2>
-            <p>Comprehensive health checkup packages for complete wellness</p>
-        </div>
-        
-        <div class="packages-grid">
-            <div class="package-card" data-aos="fade-up">
-                <div class="package-name">Basic Health Checkup</div>
-                <div class="package-tests">30+ Tests Included</div>
-                <ul class="package-features">
-                    <li><i class="fas fa-check-circle"></i> Complete Blood Count</li>
-                    <li><i class="fas fa-check-circle"></i> Lipid Profile</li>
-                    <li><i class="fas fa-check-circle"></i> Blood Sugar Fasting</li>
-                    <li><i class="fas fa-check-circle"></i> Liver Function Test</li>
-                    <li><i class="fas fa-check-circle"></i> Kidney Function Test</li>
-                    <li><i class="fas fa-check-circle"></i> Urine Analysis</li>
-                </ul>
-                <a href="#" class="btn-primary" style="width: 100%; justify-content: center;">Book Now</a>
-            </div>
-            
-            <div class="package-card featured" data-aos="fade-up" data-aos-delay="100">
-                <div class="package-name">Complete Health Checkup</div>
-                <div class="package-tests">60+ Tests Included</div>
-                <ul class="package-features">
-                    <li><i class="fas fa-check-circle"></i> All Basic Tests +</li>
-                    <li><i class="fas fa-check-circle"></i> Thyroid Profile</li>
-                    <li><i class="fas fa-check-circle"></i> Vitamin D & B12</li>
-                    <li><i class="fas fa-check-circle"></i> Iron Studies</li>
-                    <li><i class="fas fa-check-circle"></i> HbA1c (Diabetes)</li>
-                    <li><i class="fas fa-check-circle"></i> Free Doctor Consultation</li>
-                </ul>
-                <a href="#" class="btn-primary" style="width: 100%; justify-content: center;">Book Now</a>
-            </div>
-            
-            <div class="package-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="package-name">Premium Health Checkup</div>
-                <div class="package-tests">100+ Tests Included</div>
-                <ul class="package-features">
-                    <li><i class="fas fa-check-circle"></i> All Complete Tests +</li>
-                    <li><i class="fas fa-check-circle"></i> Cardiac Risk Markers</li>
-                    <li><i class="fas fa-check-circle"></i> Cancer Markers</li>
-                    <li><i class="fas fa-check-circle"></i> Hormone Panel</li>
-                    <li><i class="fas fa-check-circle"></i> ECG + Chest X-Ray</li>
-                    <li><i class="fas fa-check-circle"></i> Priority Report + Doctor Call</li>
-                </ul>
-                <a href="#" class="btn-primary" style="width: 100%; justify-content: center;">Book Now</a>
-            </div>
-        </div>
-    </section>
+<section class="section"><div class="wrap">
+  <h2 class="h2" style="margin-bottom:24px">How it works</h2>
+  <ol class="steps" data-reveal-kids>
+    <li class="step"><h3>Book online</h3><p>Add tests to your cart, choose a day and time, and share your address.</p></li>
+    <li class="step"><h3>Sample at home</h3><p>Our phlebotomist arrives in your slot with sealed kits. You pay after collection.</p></li>
+    <li class="step"><h3>Report on your phone</h3><p>Results come to your Medz account and email. Packages include a doctor call to explain them.</p></li>
+  </ol>
+</div></section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-links">
-            <a href="index.html">Home</a>
-            <a href="lab-tests.html">Lab Tests</a>
-            <a href="petcare.html">PetCare</a>
-            <a href="pharma.html">Pharma</a>
-            <a href="login.html">Login</a>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 Medz. All rights reserved.</p>
-        </div>
-    </footer>
+<section class="section soft"><div class="wrap split">
+  <div><h2 class="h2">Before your test</h2><p class="lede" style="margin-top:12px">Simple things that make your results accurate.</p></div>
+  <div class="faq"><details><summary>What does “fasting” mean?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>No food or drinks other than plain water for the hours shown on the test, usually 8–12 hours. Book a morning slot so you can sleep through most of it.</p></details><details><summary>Should I take my regular medicines?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Usually yes, but ask your doctor. For thyroid and diabetes medicines, your doctor may want the sample taken before your morning dose.</p></details><details><summary>What should I keep ready?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>A doctor’s prescription if you have one, and a place to sit near good light. For urine tests, use the sterile container we give you.</p></details><details><summary>Is home collection safe?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Yes. Our phlebotomists use new, sealed needles and tubes for every person, wear gloves and dispose of sharps safely.</p></details></div>
+</div></section>
 
-    <!-- AOS Animation Script -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 800,
-            once: true
-        });
-
-        function toggleMenu() {
-            document.getElementById('navLinks').classList.toggle('active');
-        }
-    </script>
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#7b5cf5"/><g transform="rotate(-35 16 16)"><rect x="6" y="11.5" width="20" height="9" rx="4.5" fill="#fff"/><path d="M16 11.5h5.5a4.5 4.5 0 0 1 0 9H16z" fill="#d6c9fe"/></g></svg>medz</a>
+      <p>Blood tests at home for families in <span data-city>Nagpur</span>. Book in two minutes, pay after collection, get reports on your phone.</p>
+      <p class="licences" data-licences></p></div>
+    <div><h4>Services</h4><ul><li><a href="lab-tests.html">Lab tests at home</a></li><li><a href="lab-tests.html#packages">Health packages</a></li><li><a href="index.html#how">How it works</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About Medz</a></li><li><a href="medz.html">Partner with us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="profile.html#orders">Track your order</a></li><li><a href="index.html#faq">FAQs</a></li><li><a data-wa="Hi Medz, I need help with" target="_blank" rel="noopener">WhatsApp us</a></li><li><a data-mail><span data-mail-text>Email us</span></a></li></ul></div>
+  </div>
+  <div class="footer-legal"><span>© 2026 Medz. All rights reserved.</span><nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds and cancellations</a></nav></div>
+</div></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/medz.js"></script>
+<script src="assets/js/motion.js"></script>
+<script type="module" src="assets/js/scene.js"></script>
 </body>
 </html>

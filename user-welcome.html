@@ -1,121 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Medz!</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <style>
-        body {
-            min-height: 100vh;
-            margin: 0;
-            background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
-            font-family: 'Segoe UI', Arial, sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .card {
-            background: #fff;
-            border-radius: 18px;
-            box-shadow: 0 8px 32px rgba(80,80,180,0.18);
-            max-width: 420px;
-            width: 100%;
-            padding: 38px 32px 32px 32px;
-            text-align: center;
-            position: relative;
-        }
-        .card .icon {
-            font-size: 48px;
-            color: #2575fc;
-            margin-bottom: 12px;
-        }
-        .card h2 {
-            color: #2575fc;
-            margin-bottom: 10px;
-            font-size: 2rem;
-        }
-        .card p {
-            color: #444;
-            margin-bottom: 28px;
-        }
-        .form-group {
-            margin-bottom: 18px;
-            text-align: left;
-        }
-        .form-group label {
-            font-weight: 500;
-            color: #333;
-            margin-bottom: 6px;
-            display: block;
-        }
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 7px;
-            border: 1px solid #bdbdbd;
-            font-size: 1rem;
-            background: #f7f9fa;
-            transition: border 0.2s;
-        }
-        .form-group input:focus, .form-group textarea:focus {
-            border: 1.5px solid #2575fc;
-            outline: none;
-        }
-        button {
-            width: 100%;
-            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
-            color: #fff;
-            border: none;
-            padding: 12px 0;
-            border-radius: 7px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 8px;
-            transition: background 0.2s;
-        }
-        button:hover {
-            background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
-        }
-        .success {
-            color: #38a169;
-            font-weight: 600;
-            margin-top: 18px;
-        }
-        .error {
-            color: #e53e3e;
-            font-weight: 600;
-            margin-top: 18px;
-        }
-        @media (max-width: 500px) {
-            .card { padding: 22px 6vw; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create your Medz account</title>
+<meta name="description" content="Create a Medz account to book tests and order medicines faster.">
+<link rel="canonical" href="https://medz.vercel.app/user-welcome.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Medz">
+<meta property="og:title" content="Create your Medz account">
+<meta property="og:description" content="Create a Medz account to book tests and order medicines faster.">
+<meta property="og:url" content="https://medz.vercel.app/user-welcome.html">
+<meta property="og:image" content="https://medz.vercel.app/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/medz.css">
 </head>
 <body>
-    <div class="card">
-        <div class="icon"><i class="fa-solid fa-user-plus"></i></div>
-        <h2>Welcome to Medz!</h2>
-        <p>Thank you for starting your journey with us.<br>Fill the form below to join our community!</p>
-        <form id="userForm">
-            <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" placeholder="Your Name" required>
-            </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="Your Email" required>
-            </div>
-            <div class="form-group">
-                <label for="message">Message (optional)</label>
-                <textarea id="message" name="message" placeholder="How can we help you?" rows="3"></textarea>
-            </div>
-            <button type="submit"><i class="fa-solid fa-paper-plane"></i> Join Now</button>
-        </form>
-        <div id="formStatus"></div>
-    </div>
-    <script>
+<main class="auth" id="main">
+  <div class="auth-art">
+    <a class="brand" href="index.html" style="position:relative;z-index:1"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#7b5cf5"/><g transform="rotate(-35 16 16)"><rect x="6" y="11.5" width="20" height="9" rx="4.5" fill="#fff"/><path d="M16 11.5h5.5a4.5 4.5 0 0 1 0 9H16z" fill="#d6c9fe"/></g></svg>medz</a>
+    <div class="scene" data-scene="blood" data-fill="0.7"></div>
+    <div class="auth-copy"><h1>Healthcare for your whole family.</h1>
+    <ul><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#test-tube"></use></svg>Every lab report in one place</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#users"></use></svg>Book for parents and family</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#map-pin"></use></svg>Saved addresses for faster booking</li></ul></div>
+  </div>
+  <div class="auth-form"><div class="auth-card">
+    <h2>Create an account</h2><p>Takes less than a minute.</p>
+    <form id="userForm">
+      <div class="field"><label for="name">Full name</label><div class="control"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"></use></svg><input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required></div></div>
+      <div class="field"><label for="email">Email</label><div class="control"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required></div></div>
+      <div class="field"><label for="message">Anything we should know? <span class="muted" style="font-weight:500">(optional)</span></label><textarea id="message" name="message" rows="3" placeholder="For example: regular HbA1c tests for my father"></textarea></div>
+      <button type="submit" class="btn btn-block">Create account</button>
+    </form>
+    <div id="formStatus" style="margin-top:16px"></div>
+    <div class="auth-foot"><span>Already have an account? <a class="link" href="login.html">Log in</a></span><a class="link" href="index.html">Back to Medz</a></div>
+  </div></div>
+</main>
+<script>
         // Replace with your Google Form's formResponse URL and entry IDs
         const GOOGLE_FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSdbAfjDshppuI5Cq93ASUzvH9y3Eb-_FbMvLN0aSi6dKXz4QQ/formResponse";
         const ENTRY_NAME = "entry.XXXXXXXXXX"; // Replace with your Google Form entry for name
@@ -138,12 +66,13 @@
                 mode: 'no-cors',
                 body: formData
             }).then(() => {
-                document.getElementById('formStatus').innerHTML = '<div class="success">Thank you for joining Medz! We will contact you soon.</div>';
+                document.getElementById('formStatus').innerHTML = '<div class="alert alert-success show">Thanks! We’ll email you when your account is ready.</div>';
                 document.getElementById('userForm').reset();
             }).catch(() => {
-                document.getElementById('formStatus').innerHTML = '<div class="error">Error submitting form. Please try again.</div>';
+                document.getElementById('formStatus').innerHTML = '<div class="alert alert-error show">The form didn’t send. Check your connection and try again.</div>';
             });
         });
     </script>
+<script type="module" src="assets/js/scene.js"></script>
 </body>
 </html>
