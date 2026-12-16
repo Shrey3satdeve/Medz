@@ -10,7 +10,7 @@ import { RoundedBoxGeometry } from "../vendor/RoundedBoxGeometry.js";
 
 export const COL = {
   lilac: 0x8a6cff, lilacDeep: 0x6343e6, lilacSoft: 0xc9bcfd, lilacPale: 0xece6ff,
-  white: 0xfdfcff, ink: 0x1b1530, dark: 0x1f1d26, skin: 0xf7c49b, purple: 0x6a3cf0, purpleDeep: 0x4f27c9, orange: 0xf59a12, red: 0xe8424f, rose: 0xf06a80,
+  white: 0xfdfcff, ink: 0x1b1530, dark: 0x1f1d26, skin: 0xf7c49b, purple: 0x6a3cf0, purpleDeep: 0x4f27c9, orange: 0x3f1fb0, red: 0xe8424f, rose: 0xf06a80,
 };
 
 export const clay = (color, o = {}) =>

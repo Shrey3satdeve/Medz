@@ -192,10 +192,10 @@ function init(host) {
     logo(x, w * 0.25 - 30, h * 0.4, 60);                                         // front chest
   });
   const boxTex = canvasTex(512, 512, (x, w, h) => {
-    x.fillStyle = "#f59a12"; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#3f1fb0"; x.fillRect(0, 0, w, h);
     // white capsule mark, like the icon on the reference box
     x.save(); x.translate(w / 2, 190); x.rotate(-0.6);
-    rr(x, -95, -42, 190, 84, 42, "#ffffff"); x.fillStyle = "#ffe2ad"; x.beginPath(); x.roundRect(0, -42, 95, 84, [0, 42, 42, 0]); x.fill();
+    rr(x, -95, -42, 190, 84, 42, "#ffffff"); x.fillStyle = "#c9b8ff"; x.beginPath(); x.roundRect(0, -42, 95, 84, [0, 42, 42, 0]); x.fill();
     x.restore();
     txt(x, "medz", w / 2, 360, 800, 112, "#ffffff", "center");
   });
