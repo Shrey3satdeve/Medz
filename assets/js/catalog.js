@@ -2,15 +2,12 @@
    Medz catalogue (static until the products API is live).
 
    PRICES
-   - Medicines marked "mrpChecked": MRP checked on 16 Dec 2026 against Indian
-     online pharmacies (1mg, PharmEasy, Apollo, Netmeds, Truemeds). Selling price
-     = MRP minus a flat ~12% Medz discount (a business decision, change freely).
-   - Lab tests, packages, pet items and other medicines: PLACEHOLDER prices.
-     Replace with your partner lab's and distributors' rates before launch.
+   - Lab tests and packages: PLACEHOLDER prices.
+     Replace with your partner lab's rates before launch.
 
    MEDICAL TEXT
    - General information only, written for customers. Have it reviewed by your
-     pathologist / pharmacist before launch.
+     pathologist before launch.
    ========================================================================== */
 window.MEDZ_CATALOG = [
   /* ---------------- lab tests ---------------- */
@@ -114,47 +111,4 @@ window.MEDZ_CATALOG = [
   { id: "p-premium", kind: "pkg", name: "Premium Health Checkup", tests: 100, price: 3999, mrp: 8500, fasting: true,
     includes: ["Everything in Complete", "Cardiac risk markers", "Tumour markers", "Hormone panel", "ECG and chest X-ray", "Priority report with doctor call"] },
 
-  /* ---------------- medicines ---------------- */
-  { id: "m-dolo650", kind: "med", cat: "Fever & pain", name: "Dolo 650 Tablet", desc: "Paracetamol 650 mg for fever and body pain. Adults only.", size: "Strip of 15", price: 28.40, mrp: 32.28, mrpChecked: true, img: "assets/img/products/m-dolo650.webp", maker: "Micro Labs",
-    about: "Contains paracetamol 650 mg. Used for fever and mild to moderate pain such as headache, body ache and toothache.",
-    safety: ["Not for children under 12 years.", "Do not take more than the dose on the pack or advised by your doctor.", "Check other cold and flu medicines: many already contain paracetamol.", "Ask a doctor first if you have liver or kidney problems."] },
-  { id: "m-electral", kind: "med", cat: "Fever & pain", name: "Electral ORS Powder", desc: "WHO-formula oral rehydration salts. One sachet makes 1 litre.", size: "21.8 g sachet", price: 20.30, mrp: 23.05, mrpChecked: true, img: "assets/img/products/m-electral.webp", maker: "FDC",
-    about: "Oral rehydration salts that replace water and salts lost through diarrhoea, vomiting or heat.",
-    safety: ["Dissolve one sachet in 1 litre of clean drinking water.", "Use the solution within 24 hours.", "See a doctor if diarrhoea lasts more than 2 days or there is blood in the stool."] },
-  { id: "m-betadine", kind: "med", cat: "First aid", name: "Betadine 10% Solution", desc: "Povidone-iodine antiseptic for cuts and wound care.", size: "100 ml bottle", price: 91.50, mrp: 103.95, mrpChecked: true, img: "assets/img/products/m-betadine.webp", maker: "Win-Medicare",
-    about: "An antiseptic solution used to clean minor cuts, scrapes and wounds and help prevent infection.",
-    safety: ["For external use only.", "Do not use on large or deep wounds without a doctor's advice.", "Avoid if you are allergic to iodine."] },
-  { id: "m-shelcal", kind: "med", cat: "Vitamins", name: "Shelcal 500 Tablet", desc: "Calcium 500 mg with vitamin D3 for bone health.", size: "Strip of 15", price: 143.80, mrp: 163.45, mrpChecked: true, img: "assets/img/products/m-shelcal.webp", maker: "Torrent",
-    about: "A calcium and vitamin D3 supplement that supports bones, joints and muscles.",
-    safety: ["Take as directed on the pack or by your doctor.", "Do not take at the same time as thyroid medicine; keep a gap of a few hours."] },
-  { id: "m-benadryl", kind: "med", cat: "Cold & cough", name: "Benadryl Cough Formula Syrup", desc: "For cough with congestion. Sold against a prescription.", size: "150 ml", price: 153.10, mrp: 174, mrpChecked: true, rx: true, img: "assets/img/products/m-benadryl.webp", maker: "JNTL Consumer Health",
-    about: "A cough syrup that relieves cough, chest congestion and allergy symptoms like runny nose and sneezing.",
-    safety: ["Sold only against a valid prescription.", "May cause drowsiness: do not drive after taking it.", "Avoid alcohol while using it."] },
-  { id: "m-revital", kind: "med", cat: "Vitamins", name: "Revital H Capsules", desc: "Daily multivitamin with ginseng, calcium and zinc.", size: "30 capsules", price: 277, mrp: 315, mrpChecked: true, img: "assets/img/products/m-revital.webp", maker: "Sun Pharma",
-    about: "A daily multivitamin and mineral supplement with ginseng.",
-    safety: ["One capsule a day, or as directed.", "Not a substitute for a balanced diet."] },
-  { id: "m-cetaphil", kind: "med", cat: "Skin care", name: "Cetaphil Moisturising Lotion", desc: "Fragrance-free lotion for dry and sensitive skin.", size: "250 ml", price: 1108, mrp: 1259, mrpChecked: true, img: "assets/img/products/m-cetaphil.webp", maker: "Galderma",
-    about: "A gentle, fragrance-free moisturiser for face and body, suitable for dry and sensitive skin.",
-    safety: ["For external use only.", "Stop using if irritation occurs."] },
-  { id: "m-thermo", kind: "med", cat: "Devices", name: "Dr Morepen MT-111 Digital Thermometer", desc: "Hard-tip thermometer with beep alert.", size: "1 unit", price: 167, mrp: 190, mrpChecked: true, img: "assets/img/products/m-thermo.webp", maker: "Dr Morepen",
-    about: "A digital thermometer for oral or underarm use, with a beep when the reading is ready.",
-    safety: ["Clean the tip with a little alcohol before and after use."] },
-  { id: "m-accuchek", kind: "med", cat: "Diabetes", name: "Accu-Chek Active Test Strips", desc: "Blood glucose strips for Accu-Chek Active meters.", size: "50 strips", price: 899, mrp: 1099, icon: "droplet",
-    about: "Test strips for checking blood glucose at home with an Accu-Chek Active meter.", safety: ["Use only with the matching meter.", "Check the expiry date before use."] },
-  { id: "m-glucometer", kind: "med", cat: "Diabetes", name: "Glucometer Starter Kit", desc: "Meter, 10 strips and lancing device.", size: "1 kit", price: 999, mrp: 1450, icon: "droplet",
-    about: "Everything you need to start checking blood sugar at home.", safety: ["Read the instruction leaflet before first use."] },
-  { id: "m-bpmonitor", kind: "med", cat: "Devices", name: "Digital BP Monitor", desc: "Automatic upper-arm monitor with memory.", size: "1 unit", price: 1749, mrp: 2499, icon: "activity",
-    about: "An automatic blood pressure monitor for home use.", safety: ["Sit quietly for 5 minutes before measuring.", "Share readings with your doctor; do not change medicines on your own."] },
-  { id: "m-ecosprin", kind: "med", cat: "Heart care", name: "Ecosprin 75 Tablet", desc: "Low-dose aspirin. Take only as prescribed.", size: "Strip of 14", price: 5, mrp: 5, rx: true, icon: "heart-pulse",
-    about: "Low-dose aspirin used to help prevent heart attack and stroke in people at risk.", safety: ["Sold only against a valid prescription.", "Do not start or stop without your doctor's advice."] },
-
-  /* ---------------- pet care ---------------- */
-  { id: "pet-rc", kind: "pet", cat: "Dog food", name: "Royal Canin Adult Dog Food", desc: "For medium breeds. Supports digestion and coat.", size: "4 kg", price: 3150, mrp: 3500, icon: "bone" },
-  { id: "pet-whiskas", kind: "pet", cat: "Cat food", name: "Whiskas Ocean Fish Adult", desc: "Dry food with complete nutrition for adult cats.", size: "1.2 kg", price: 420, mrp: 470, icon: "fish" },
-  { id: "pet-tick", kind: "pet", cat: "Medicines", name: "Tick & Flea Spot-on", desc: "Monthly spot-on treatment for dogs 10–20 kg.", size: "3 pipettes", price: 699, mrp: 850, icon: "shield-check" },
-  { id: "pet-dentastix", kind: "pet", cat: "Dog food", name: "Pedigree Dentastix", desc: "Daily dental chews that reduce tartar.", size: "7 sticks", price: 180, mrp: 199, icon: "bone" },
-  { id: "pet-shampoo", kind: "pet", cat: "Grooming", name: "Anti-Tick Pet Shampoo", desc: "Gentle neem and aloe vera formula.", size: "200 ml", price: 249, mrp: 299, icon: "bath" },
-  { id: "pet-toys", kind: "pet", cat: "Accessories", name: "Dog Chew Toy Set", desc: "Five durable rubber and rope toys.", size: "5 pieces", price: 549, mrp: 799, icon: "puzzle" },
-  { id: "pet-bed", kind: "pet", cat: "Accessories", name: "Orthopaedic Pet Bed", desc: "Memory foam with a washable cover.", size: "75 × 55 cm", price: 1899, mrp: 2799, icon: "bed" },
-  { id: "pet-multi", kind: "pet", cat: "Medicines", name: "Pet Multivitamin Syrup", desc: "Daily supplement for dogs and cats.", size: "200 ml", price: 320, mrp: 360, icon: "flask-round" },
 ];

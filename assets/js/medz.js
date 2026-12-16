@@ -244,7 +244,7 @@
     const ql = q.toLowerCase();
     const hit = catalog.find((p) => p.kind !== "pkg" && [p.name, p.short, p.cat].join(" ").toLowerCase().includes(ql));
     const kind = prefer || (hit ? hit.kind : "test");
-    const page = kind === "test" ? "lab-tests.html" : kind === "pet" ? "petcare.html" : "pharma.html";
+    const page = "lab-tests.html";
     location.href = `${page}?q=${encodeURIComponent(q)}#catalog`;
   }
   $$("form[data-global-search]").forEach((f) => f.addEventListener("submit", (e) => { e.preventDefault(); routeSearch(f.querySelector("input").value, f.dataset.prefer || ""); }));

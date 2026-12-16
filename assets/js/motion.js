@@ -37,13 +37,16 @@
       const travel = Math.max(1, story.offsetHeight - innerHeight);
       const p = clamp(-r.top / travel);
       ctl.p = p;
+      story.style.setProperty("--p", p.toFixed(4));
+      story.classList.toggle("past-hero", p > 0.085);
       if (bar) bar.style.transform = `scaleX(${p})`;
       for (const c of caps) {
         const o = REDUCE ? (c === caps[0] ? 1 : 0) : smooth(c.a - 0.04, c.a + 0.04, p) * (1 - smooth(c.b - 0.04, c.b + 0.04, p));
         c.el.style.opacity = o.toFixed(3);
         c.el.style.transform = `translate3d(0, ${((1 - o) * 20).toFixed(1)}px, 0)`;
       }
-      document.body.classList.toggle("story-on", !REDUCE && r.top <= 0 && r.bottom >= innerHeight);
+      const inside = r.top <= 0 && r.bottom >= innerHeight;
+      document.body.classList.toggle("story-on", !REDUCE && inside && (!story.hasAttribute("data-hero") || (p > 0.09 && p < 0.995)));
     };
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
     addEventListener("scroll", req, { passive: true });

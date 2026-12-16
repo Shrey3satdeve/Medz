@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Medz — blood tests at home, medicines and pet care</title>
-<meta name="description" content="Book blood tests with free home sample collection and get reports on your phone. Medicines and pet care delivered the same day.">
+<title>Medz — blood tests at home, reports on your phone</title>
+<meta name="description" content="Book blood tests with free home sample collection. A trained phlebotomist comes to you and reports reach your phone, usually within 24 hours.">
 <link rel="canonical" href="https://medz.vercel.app/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Medz">
-<meta property="og:title" content="Medz — blood tests at home, medicines and pet care">
-<meta property="og:description" content="Book blood tests with free home sample collection and get reports on your phone. Medicines and pet care delivered the same day.">
+<meta property="og:title" content="Medz — blood tests at home, reports on your phone">
+<meta property="og:description" content="Book blood tests with free home sample collection. A trained phlebotomist comes to you and reports reach your phone, usually within 24 hours.">
 <meta property="og:url" content="https://medz.vercel.app/">
 <meta property="og:image" content="https://medz.vercel.app/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,15 +22,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/medz.css">
+<script type="module" src="assets/js/journey.js"></script>
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="header"><div class="wrap">
   <a class="brand" href="index.html" aria-label="Medz home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#7b5cf5"/><g transform="rotate(-35 16 16)"><rect x="6" y="11.5" width="20" height="9" rx="4.5" fill="#fff"/><path d="M16 11.5h5.5a4.5 4.5 0 0 1 0 9H16z" fill="#d6c9fe"/></g></svg>medz</a>
-  <nav class="nav" aria-label="Main"><a href="lab-tests.html">Lab tests</a><a href="pharma.html">Medicines</a><a href="petcare.html">Pet care</a></nav>
+  <nav class="nav" aria-label="Main"><a href="lab-tests.html">Lab tests</a><a href="lab-tests.html#packages">Health packages</a><a href="index.html#how">How it works</a><a href="contact.html">Help</a></nav>
   <form class="header-search" role="search" data-global-search>
     <svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg><label class="sr-only" for="hs">Search Medz</label>
-    <input id="hs" type="search" placeholder="Search tests or medicines" autocomplete="off">
+    <input id="hs" type="search" placeholder="Search tests, e.g. CBC" autocomplete="off">
   </form>
   <div class="header-actions">
     <a class="header-link" href="login.html" data-auth-link>Log in</a>
@@ -41,15 +42,15 @@
 <div class="sheet-scrim"></div>
 <nav class="mnav" aria-label="Menu" inert>
   <div class="mnav-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#7b5cf5"/><g transform="rotate(-35 16 16)"><rect x="6" y="11.5" width="20" height="9" rx="4.5" fill="#fff"/><path d="M16 11.5h5.5a4.5 4.5 0 0 1 0 9H16z" fill="#d6c9fe"/></g></svg>medz</a><button class="icon-btn" data-close aria-label="Close menu"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button></div>
-  <form class="searchbar" role="search" data-global-search style="margin-bottom:10px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg><input type="search" placeholder="Search tests or medicines" aria-label="Search Medz"></form>
-  <a class="mlink" href="lab-tests.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#test-tube"></use></svg>Lab tests</a><a class="mlink" href="pharma.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pill"></use></svg>Medicines</a><a class="mlink" href="petcare.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#paw-print"></use></svg>Pet care</a>
-  <a class="mlink" href="profile.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"></use></svg>My orders</a>
+  <form class="searchbar" role="search" data-global-search style="margin-bottom:10px"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg><input type="search" placeholder="Search tests, e.g. CBC" aria-label="Search Medz"></form>
+  <a class="mlink" href="lab-tests.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#test-tube"></use></svg>Lab tests</a><a class="mlink" href="lab-tests.html#packages"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clipboard-list"></use></svg>Health packages</a><a class="mlink" href="index.html#how"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#route"></use></svg>How it works</a><a class="mlink" href="contact.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#life-buoy"></use></svg>Help</a>
+  <a class="mlink" href="profile.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"></use></svg>My bookings</a>
   <div class="mnav-small"><a href="about.html">About Medz</a><a href="contact.html">Help and contact</a><a href="login.html" data-auth-link>Log in</a></div>
 </nav>
 <nav class="tabbar" aria-label="Quick links">
   <a href="index.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#house"></use></svg><span>Home</span></a>
   <a href="lab-tests.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#test-tube"></use></svg><span>Tests</span></a>
-  <a href="pharma.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#pill"></use></svg><span>Medicines</span></a>
+  <a href="lab-tests.html#packages"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clipboard-list"></use></svg><span>Packages</span></a>
   <button type="button" data-open-cart aria-label="Cart"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#shopping-bag"></use></svg><span>Cart</span><span class="cart-count" data-cart-count hidden>0</span></button>
   <a href="profile.html"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#user"></use></svg><span>Account</span></a>
 </nav>
@@ -60,37 +61,30 @@
 </aside>
 <main id="main">
 
-<section class="hero"><div class="wrap">
-  <div class="hero-copy">
-    <span class="loc-pill"><span class="dot"></span>Now serving <span data-city>Nagpur</span></span>
-    <h1 class="h1">Blood tests at home.<br><span class="hl">Reports on your phone.</span></h1>
-    <p class="lede">Book in two minutes. A trained phlebotomist comes to your door and your report is usually ready within 24 hours. Medicines and pet care, delivered the same day.</p>
-    <div class="hero-ctas"><a class="btn" href="lab-tests.html">Book a test</a><a class="btn btn-ghost" href="pharma.html">Order medicines</a></div>
-    <ul class="hero-points"><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>Free home collection</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>NABL-accredited labs</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>Pay after collection</li></ul>
+<section class="journey" id="how" data-story-section data-hero aria-label="How Medz works">
+  <div class="story-sticky">
+    <div class="scene" data-journey></div>
+    <div class="journey-scrim" aria-hidden="true"></div>
+    <div class="wrap journey-hero">
+      <span class="loc-pill"><span class="dot"></span>Now serving <span data-city>Nagpur</span></span>
+      <h1 class="h1">Blood tests at home.<br><span class="hl">Reports on your phone.</span></h1>
+      <p class="lede">Book in two minutes. A trained Medz phlebotomist comes to your door, and your report is usually ready within 24 hours.</p>
+      <div class="hero-ctas"><a class="btn" href="lab-tests.html">Book a test</a><a class="btn btn-ghost" href="lab-tests.html#packages">Health packages</a></div>
+      <ul class="hero-points"><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>Free home collection</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>NABL-accredited labs</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>Pay after collection</li></ul>
+      <p class="scroll-hint"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chevrons-down"></use></svg>Scroll to see how it works</p>
+    </div>
+    <div class="story-cap" data-show="0.1,0.24"><p>Book in two minutes.</p><span>Pick a test and a time slot on Medz. No queues, no clinic visit.</span></div>
+    <div class="story-cap" data-show="0.26,0.37"><p>Accepted in minutes.</p><span>A verified Medz phlebotomist is assigned to your booking.</span></div>
+    <div class="story-cap" data-show="0.42,0.74"><p>On the way to your door.</p><span>Track the visit live, from the app.</span></div>
+    <div class="story-cap" data-show="0.79,0.92"><p>Sample in ten minutes.</p><span>Sealed, single-use kit. You pay after collection.</span></div>
+    <div class="story-cap" data-show="0.95,1.2"><p>Report on your phone.</p><span>Usually within 24 hours. Packages include a doctor call.</span></div>
+    <div class="story-bar" aria-hidden="true"><i></i></div>
   </div>
-  <div class="hero-art"><div class="scene" data-scene="blood" data-fill="0.72"></div></div>
-</div></section>
-
-<section class="section-sm"><div class="wrap">
-  <div class="services" data-reveal-kids>
-    <a class="svc-card lab" href="lab-tests.html"><span class="tag">Most booked</span><h3>Lab tests at home</h3><p>Blood and urine tests, health checkups and full-body packages. Free collection at home.</p><span class="svc-go">Book a test <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span><img src="assets/img/tube.webp" alt="" loading="lazy" width="343" height="892"></a>
-    <a class="svc-card" href="pharma.html"><h3>Medicines</h3><p>Genuine medicines from a licensed pharmacy, at MRP or less.</p><span class="svc-go">Shop medicines <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span><img src="assets/img/pills.webp" alt="" loading="lazy" width="884" height="876"></a>
-    <a class="svc-card" href="petcare.html"><h3>Pet care</h3><p>Food, medicines and grooming for dogs and cats.</p><span class="svc-go">Shop pet care <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span><img src="assets/img/paw.webp" alt="" loading="lazy" width="798" height="707"></a>
-  </div>
-</div></section>
+</section>
 
 <section class="section-sm"><div class="wrap">
   <div class="section-head"><div><h2 class="h2">Popular tests</h2><p>Prices include free home collection.</p></div><a class="link" href="lab-tests.html">All tests <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a></div>
   <div class="rail" data-grid="test" data-popular="1" data-static="1" data-reveal-kids></div>
-</div></section>
-
-<section class="section"><div class="wrap">
-  <div class="section-head"><div><h2 class="h2">Book a test in 3 steps</h2></div></div>
-  <ol class="steps" data-reveal-kids>
-    <li class="step"><h3>Pick a test and a time</h3><p>Choose a single test or a package, then a slot that suits you, from 6 am.</p></li>
-    <li class="step"><h3>We come to you</h3><p>A trained phlebotomist visits with sealed, single-use kits. It takes about ten minutes.</p></li>
-    <li class="step"><h3>Get your report</h3><p>The report reaches your phone and email, usually within 24 hours.</p></li>
-  </ol>
 </div></section>
 
 <section class="section soft"><div class="wrap">
@@ -99,39 +93,43 @@
 </div></section>
 
 <section class="section"><div class="wrap">
-  <div class="section-head"><div><h2 class="h2">Medicine cabinet basics</h2><p>Everyday essentials, at MRP or less.</p></div><a class="link" href="pharma.html">All medicines <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a></div>
-  <div class="grid" data-grid="med" data-static="1" data-ids="m-dolo650,m-electral,m-betadine,m-shelcal,m-revital,m-cetaphil,m-thermo,m-benadryl" data-reveal-kids></div>
+  <h2 class="h2" style="margin-bottom:24px">Book a test in 3 steps</h2>
+  <ol class="steps" data-reveal-kids>
+    <li class="step"><h3>Pick a test and a time</h3><p>Choose a single test or a package, then a slot from 6 am.</p></li>
+    <li class="step"><h3>We come to you</h3><p>A trained phlebotomist visits with a sealed, single-use kit. It takes about ten minutes.</p></li>
+    <li class="step"><h3>Get your report</h3><p>The report reaches your phone and email, usually within 24 hours.</p></li>
+  </ol>
 </div></section>
 
 <section class="section-sm"><div class="wrap">
   <div class="callout" data-reveal>
-    <div><h2>Have a prescription?</h2><p>Add the medicines to your cart and upload the prescription at checkout. A registered pharmacist checks it before your order is packed.</p></div>
-    <a class="btn" href="pharma.html">Order medicines</a>
+    <div><h2>Book a test for your parents, from anywhere</h2><p>Living in another city? Add their address at checkout. Our phlebotomist visits them at home, and the report comes to you.</p></div>
+    <a class="btn" href="lab-tests.html">Book for family</a>
   </div>
 </div></section>
 
 <section class="section"><div class="wrap">
   <h2 class="h2" style="margin-bottom:24px">Why families choose Medz</h2>
   <div class="trust" data-reveal-kids>
-    <div><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#syringe"></use></svg></span><b>Trained phlebotomists</b><span>Sealed, single-use kits for every sample.</span></div>
+    <div><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#syringe"></use></svg></span><b>Trained phlebotomists</b><span>Verified, in Medz uniform, with a sealed kit for every person.</span></div>
     <div><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#microscope"></use></svg></span><b>Accredited labs</b><span>Samples are processed at NABL-accredited partner labs.</span></div>
-    <div><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#badge-check"></use></svg></span><b>Licensed pharmacy</b><span>Every medicine order is packed by a licensed pharmacy.</span></div>
-    <div><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#shield-check"></use></svg></span><b>Pay after service</b><span>Pay at collection or delivery, or online if you prefer.</span></div>
+    <div><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#map-pin"></use></svg></span><b>Track the visit</b><span>See when your phlebotomist is on the way.</span></div>
+    <div><span class="ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#shield-check"></use></svg></span><b>Pay after collection</b><span>Cash or UPI at your door, or online if you prefer.</span></div>
   </div>
 </div></section>
 
 <section class="section soft" id="faq"><div class="wrap split">
   <div><h2 class="h2">Questions, answered</h2><p class="lede" style="margin-top:12px">Can’t find yours? <a class="link" href="contact.html">Contact us</a>.</p></div>
-  <div class="faq"><details><summary>How does home sample collection work?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Book a test and choose a time slot. A trained phlebotomist comes to your address with sealed, single-use kits, takes the sample in about ten minutes and drops it at our partner lab the same day. Collection is free.</p></details><details><summary>When will I get my report?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Most routine tests are reported the same day or within 24 hours. Each test page shows its usual report time. The report arrives in your Medz account and on email.</p></details><details><summary>Do I need to fast before my test?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Only for some tests, such as the lipid profile and fasting blood sugar. Every test shows “Fasting needed” or “No fasting” on its card, and we remind you when you book.</p></details><details><summary>Do I need a prescription for medicines?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Only for medicines marked Rx. Upload a photo of your prescription at checkout and a registered pharmacist checks it before the order is packed.</p></details><details><summary>How do I pay?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Pay when the sample is collected or the order is delivered, by cash or UPI. Online payment by UPI, card or netbanking is available at checkout where shown.</p></details><details><summary>Can I cancel or reschedule?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Yes. Contact us before the phlebotomist leaves for your address and we will reschedule or cancel at no cost. See the refund policy for details.</p></details></div>
+  <div class="faq"><details><summary>How does home sample collection work?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Book a test and choose a time slot. A trained phlebotomist comes to your address with sealed, single-use kits, takes the sample in about ten minutes and drops it at our partner lab the same day. Collection is free.</p></details><details><summary>When will I get my report?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Most routine tests are reported the same day or within 24 hours. Each test page shows its usual report time. The report arrives in your Medz account and on email.</p></details><details><summary>Do I need to fast before my test?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Only for some tests, such as the lipid profile and fasting blood sugar. Every test shows “Fasting needed” or “No fasting” on its card, and we remind you when you book.</p></details><details><summary>Can I book a test for my parents?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Yes. Enter their address and phone number at checkout. Our phlebotomist visits them, and the report comes to your account so you can share it with their doctor.</p></details><details><summary>How do I pay?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Pay when the sample is collected, by cash or UPI. Online payment by UPI, card or netbanking is available at checkout where shown.</p></details><details><summary>Can I cancel or reschedule?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Yes. Contact us before the phlebotomist leaves for your address and we will reschedule or cancel at no cost. See the refund policy for details.</p></details></div>
 </div></section>
 
 </main>
 <footer class="footer"><div class="wrap">
   <div class="footer-grid">
     <div><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#7b5cf5"/><g transform="rotate(-35 16 16)"><rect x="6" y="11.5" width="20" height="9" rx="4.5" fill="#fff"/><path d="M16 11.5h5.5a4.5 4.5 0 0 1 0 9H16z" fill="#d6c9fe"/></g></svg>medz</a>
-      <p>Lab tests at home, medicines and pet care for families in <span data-city>Nagpur</span>.</p>
+      <p>Blood tests at home for families in <span data-city>Nagpur</span>. Book in two minutes, pay after collection, get reports on your phone.</p>
       <p class="licences" data-licences></p></div>
-    <div><h4>Services</h4><ul><li><a href="lab-tests.html">Lab tests at home</a></li><li><a href="lab-tests.html#packages">Health packages</a></li><li><a href="pharma.html">Medicines</a></li><li><a href="petcare.html">Pet care</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="lab-tests.html">Lab tests at home</a></li><li><a href="lab-tests.html#packages">Health packages</a></li><li><a href="index.html#how">How it works</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="about.html">About Medz</a></li><li><a href="medz.html">Partner with us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="profile.html#orders">Track your order</a></li><li><a href="index.html#faq">FAQs</a></li><li><a data-wa="Hi Medz, I need help with" target="_blank" rel="noopener">WhatsApp us</a></li><li><a data-mail><span data-mail-text>Email us</span></a></li></ul></div>
   </div>
@@ -141,6 +139,5 @@
 <script src="assets/js/catalog.js"></script>
 <script src="assets/js/medz.js"></script>
 <script src="assets/js/motion.js"></script>
-<script type="module" src="assets/js/scene.js"></script>
 </body>
 </html>
