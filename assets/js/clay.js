@@ -41,7 +41,7 @@ export function buildScooter({ boxTex } = {}) {
   g.add(at(ball(0.2, white, 0.5, 0.5, 0.5), -1.22, 0.9, 0));              // tail lamp housing
   g.add(at(ball(0.09, new THREE.MeshBasicMaterial({ color: 0xff6b7d })), -1.27, 0.92, 0));
   // floorboard
-  g.add(at(rbox(0.86, 0.17, 0.56, 0.08, body), 0.1, 0.56, 0));
+  g.add(at(rbox(0.86, 0.2, 0.62, 0.09, body), 0.1, 0.66, 0));
   // front shield (leg guard) and fender
   const shield = rbox(0.34, 1.0, 0.62, 0.16, body); shield.position.set(0.6, 1.02, 0); shield.rotation.z = -0.22; g.add(shield);
   const fender = ball(0.4, body, 1.05, 0.62, 0.74); fender.position.set(0.8, 0.74, 0); g.add(fender);
@@ -64,24 +64,35 @@ export function buildScooter({ boxTex } = {}) {
   const mats = [orange, side, orange, orange, side, side]; // +x, -x(back), +y, -y, +z, -z
   const box = new THREE.Mesh(new RoundedBoxGeometry(0.78, 0.64, 0.74, 5, 0.1), mats); box.position.y = 0.32; kit.add(box);
   const lid = rbox(0.84, 0.14, 0.8, 0.07, orange); lid.position.y = 0.68; kit.add(lid);
-  kit.add(at(rbox(0.16, 0.24, 0.05, 0.03, clay(0x9a5a22, { roughness: 0.5 })), 0.4, 0.58, 0.0).rotateY(Math.PI / 2));   // latch
+  kit.add(at(rbox(0.16, 0.24, 0.05, 0.03, clay(0xc9b8ff, { roughness: 0.4 })), 0.4, 0.58, 0.0).rotateY(Math.PI / 2));   // latch
   kit.position.set(-0.98, 1.43, 0); g.add(kit);
   shadowed(g);
   return { group: g, wheels, kit };
 }
 
 /* ------------------------------------------------------------------- chibi */
-export function buildChibi({ shirtTex, shirt = COL.purple, helmet = true, hair = 0x2b2033, pants = COL.dark } = {}) {
+export function buildChibi({ shirtTex, backTex, frontTex, shirt = COL.purple, helmet = true, hair = 0x2b2033, pants = COL.dark } = {}) {
   const g = new THREE.Group();
   const shirtM = shirtTex ? new THREE.MeshPhysicalMaterial({ map: shirtTex, roughness: 0.5, clearcoat: 0.3 }) : clay(shirt, { roughness: 0.55 });
   const sleeveM = clay(shirt, { roughness: 0.55 });
   const skin = clay(COL.skin, { roughness: 0.5, clearcoat: 0.3 });
   const black = clay(COL.dark, { roughness: 0.55 });
   const pantsM = clay(pants, { roughness: 0.6 });
-  // torso (origin = ground between the feet when standing)
-  const torso = cap(0.3, 0.3, shirtM); torso.position.y = 1.08; torso.scale.set(1, 1, 0.9); g.add(torso);
-  // black vest straps over the jacket, like the reference
-  [0.16, -0.16].forEach((z) => { const st = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.065, 12, 40, Math.PI * 1.1), black); st.rotation.set(0, 0, Math.PI * 0.95); st.position.set(0, 1.08, z); st.scale.set(1, 1.15, 1); g.add(st); });
+  // torso: a chunky rounded jacket; flat back and front take the Medz print without stretching
+  const plain = clay(shirt, { roughness: 0.5, sheen: 0 });
+  const print = (t) => (t ? new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.5, clearcoat: 0.25 }) : plain);
+  const torso = new THREE.Mesh(new RoundedBoxGeometry(0.56, 0.64, 0.7, 6, 0.2), [print(frontTex), print(backTex), plain, plain, plain, plain]);
+  torso.position.y = 1.08; g.add(torso);
+  const hem = rbox(0.6, 0.1, 0.74, 0.05, clay(0x4f27c9, { roughness: 0.55 })); hem.position.y = 0.79; g.add(hem);       // jacket hem
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.05, 12, 32), black); collar.rotation.x = Math.PI / 2; collar.position.y = 1.4; g.add(collar);
+  // black vest straps over the shoulders, down the chest, with a chest clip
+  [0.17, -0.17].forEach((z) => {
+    g.add(at(rbox(0.05, 0.5, 0.1, 0.02, black), 0.29, 1.12, z));
+    g.add(at(rbox(0.5, 0.05, 0.1, 0.02, black), 0.03, 1.41, z));
+    g.add(at(rbox(0.05, 0.42, 0.1, 0.02, black), -0.29, 1.16, z * 1.35));
+  });
+  g.add(at(rbox(0.05, 0.06, 0.38, 0.02, black), 0.3, 1.16, 0));
+  g.add(at(rbox(0.06, 0.09, 0.12, 0.02, clay(0x9a94b0)), 0.32, 1.16, 0));
   // head + helmet
   const headG = new THREE.Group(); headG.position.y = 1.78; g.add(headG);
   const face = ball(0.33, skin); headG.add(face);
@@ -104,14 +115,16 @@ export function buildChibi({ shirtTex, shirt = COL.purple, helmet = true, hair =
     const hand = ball(0.105, skin); hand.position.y = -0.52; a.add(hand);
     g.add(a); return a;
   });
-  // legs (hip -> knee)
-  const legs = [0.15, -0.15].map((z) => {
-    const hip = new THREE.Group(); hip.position.set(0, 0.74, z);
-    const thigh = cap(0.12, 0.2, pantsM); thigh.position.y = -0.16; hip.add(thigh);
-    const knee = new THREE.Group(); knee.position.y = -0.34; hip.add(knee);
-    const shin = cap(0.11, 0.16, pantsM); shin.position.y = -0.13; knee.add(shin);
-    const shoe = rbox(0.32, 0.16, 0.22, 0.07, black); shoe.position.set(0.07, -0.32, 0); knee.add(shoe);
-    const sole = rbox(0.33, 0.05, 0.23, 0.02, clay(COL.white)); sole.position.set(0.07, -0.39, 0); knee.add(sole);
+  // legs (hip -> knee): chunky pants, shoes with white soles and laces
+  const legs = [0.16, -0.16].map((z) => {
+    const hip = new THREE.Group(); hip.position.set(0, 0.8, z);
+    const thigh = cap(0.145, 0.2, pantsM); thigh.position.y = -0.15; hip.add(thigh);
+    const knee = new THREE.Group(); knee.position.y = -0.33; hip.add(knee);
+    knee.add(at(ball(0.14, pantsM), 0, 0, 0));
+    const shin = cap(0.135, 0.18, pantsM); shin.position.y = -0.15; knee.add(shin);
+    const shoe = rbox(0.36, 0.17, 0.25, 0.08, black); shoe.position.set(0.07, -0.37, 0); knee.add(shoe);
+    const sole = rbox(0.38, 0.06, 0.27, 0.025, clay(COL.white)); sole.position.set(0.07, -0.45, 0); knee.add(sole);
+    [0, 1, 2].forEach((i) => knee.add(at(rbox(0.025, 0.02, 0.13, 0.008, clay(COL.white)), 0.04 + i * 0.06, -0.28 + i * 0.0, 0)));
     g.add(hip); return { hip, knee };
   });
   shadowed(g);

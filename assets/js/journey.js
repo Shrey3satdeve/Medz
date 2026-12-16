@@ -185,11 +185,14 @@ function init(host) {
   const routeTotal = routeGeo.index.count;
 
   /* ---------------- scooter + phlebotomist (clay toy style) ---------------- */
-  const shirtTex = canvasTex(1024, 512, (x, w, h) => {
+  const backTex = canvasTex(512, 512, (x, w, h) => {
     x.fillStyle = "#6a3cf0"; x.fillRect(0, 0, w, h);
-    txt(x, "medz", w * 0.75, h * 0.52, 800, 118, "#ffffff", "center");           // back
-    txt(x, "LAB TEAM", w * 0.75, h * 0.64, 700, 34, "#d9ccff", "center");
-    logo(x, w * 0.25 - 30, h * 0.4, 60);                                         // front chest
+    txt(x, "medz", w / 2, h * 0.55, 800, 104, "#ffffff", "center");
+    txt(x, "LAB TEAM", w / 2, h * 0.68, 700, 34, "#d9ccff", "center");
+  });
+  const frontTex = canvasTex(512, 512, (x, w, h) => {
+    x.fillStyle = "#6a3cf0"; x.fillRect(0, 0, w, h);
+    logo(x, w * 0.6, h * 0.28, 84); txt(x, "medz", w * 0.6 + 42, h * 0.28 + 124, 800, 40, "#ffffff", "center");
   });
   const boxTex = canvasTex(512, 512, (x, w, h) => {
     x.fillStyle = "#3f1fb0"; x.fillRect(0, 0, w, h);
@@ -200,14 +203,14 @@ function init(host) {
     txt(x, "medz", w / 2, 360, 800, 112, "#ffffff", "center");
   });
   const sc = buildScooter({ boxTex }); const scooter = sc.group; const wheels = sc.wheels;
-  const R = buildChibi({ shirtTex }); const rider = R.group;
+  const R = buildChibi({ backTex, frontTex }); const rider = R.group;
   const handKit = sc.kit.clone(); handKit.scale.setScalar(0.62); handKit.position.set(0.12, 0.5, -0.5); handKit.visible = false; rider.add(handKit);
   const vehicle = new THREE.Group(); vehicle.add(scooter, rider); scene.add(vehicle);
 
   function pose(mode) {
     if (mode === "ride") {
-      rider.position.set(-0.15, 0.72, 0); rider.rotation.set(0, 0, -0.2);
-      R.legs.forEach((l) => { l.hip.rotation.z = 1.0; l.knee.rotation.z = -0.8; });
+      rider.position.set(-0.15, 0.6, 0); rider.rotation.set(0, 0, -0.2);
+      R.legs.forEach((l) => { l.hip.rotation.z = 1.15; l.knee.rotation.z = -0.95; });
       R.arms.forEach((a, i) => { a.rotation.set((i ? -1 : 1) * 0.1, 0, 1.63); });
       handKit.visible = false; sc.kit.visible = true;
     } else {
