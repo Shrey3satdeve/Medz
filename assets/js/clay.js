@@ -10,7 +10,7 @@ import { RoundedBoxGeometry } from "../vendor/RoundedBoxGeometry.js";
 
 export const COL = {
   lilac: 0x8a6cff, lilacDeep: 0x6343e6, lilacSoft: 0xc9bcfd, lilacPale: 0xece6ff,
-  white: 0xfdfcff, ink: 0x1b1530, dark: 0x2b2640, skin: 0xf2b48c, red: 0xe8424f, rose: 0xf06a80,
+  white: 0xfdfcff, ink: 0x1b1530, dark: 0x1f1d26, skin: 0xf7c49b, purple: 0x6a3cf0, purpleDeep: 0x4f27c9, orange: 0xf59a12, red: 0xe8424f, rose: 0xf06a80,
 };
 
 export const clay = (color, o = {}) =>
@@ -24,16 +24,16 @@ export const shadowed = (o) => { o.traverse((c) => { if (c.isMesh) { c.castShado
 /* ------------------------------------------------------------------ scooter */
 export function buildScooter({ boxTex } = {}) {
   const g = new THREE.Group();
-  const body = clay(COL.lilac, { roughness: 0.32, clearcoat: 0.9 });
-  const bodyDeep = clay(COL.lilacDeep, { roughness: 0.35, clearcoat: 0.8 });
+  const body = clay(COL.purple, { roughness: 0.3, clearcoat: 0.9, sheen: 0 });
+  const bodyDeep = clay(COL.purpleDeep, { roughness: 0.35, clearcoat: 0.8, sheen: 0 });
   const black = clay(COL.dark, { roughness: 0.6, clearcoat: 0.2 });
   const white = clay(COL.white, { roughness: 0.3, clearcoat: 0.8 });
   const wheels = [];
   [-0.72, 0.78].forEach((x) => {
     const w = new THREE.Group();
     const tyre = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.15, 20, 40), black);
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.2, 32), clay(0x9a94b0, { roughness: 0.4 })); rim.rotation.x = Math.PI / 2;
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.26, 20), clay(0xd9d5e6)); hub.rotation.x = Math.PI / 2;
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.2, 32), clay(0x3a3844, { roughness: 0.45 })); rim.rotation.x = Math.PI / 2;
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.26, 20), clay(0x55525f)); hub.rotation.x = Math.PI / 2;
     w.add(tyre, rim, hub); w.position.set(x, 0.42, 0); g.add(w); wheels.push(w);
   });
   // rear body: a fat rounded pod over the back wheel
@@ -59,35 +59,36 @@ export function buildScooter({ boxTex } = {}) {
   // rack + sample kit box (Medz)
   g.add(at(rbox(0.7, 0.06, 0.58, 0.03, black), -0.98, 1.4, 0));
   const kit = new THREE.Group();
-  const side = boxTex ? new THREE.MeshPhysicalMaterial({ map: boxTex, roughness: 0.45, clearcoat: 0.4 }) : white;
-  const mats = [white, side, white, white, side, side]; // +x, -x(back), +y, -y, +z, -z
+  const orange = clay(COL.orange, { roughness: 0.35, clearcoat: 0.7, sheen: 0 });
+  const side = boxTex ? new THREE.MeshPhysicalMaterial({ map: boxTex, roughness: 0.35, clearcoat: 0.7 }) : orange;
+  const mats = [orange, side, orange, orange, side, side]; // +x, -x(back), +y, -y, +z, -z
   const box = new THREE.Mesh(new RoundedBoxGeometry(0.78, 0.64, 0.74, 5, 0.1), mats); box.position.y = 0.32; kit.add(box);
-  const lid = rbox(0.84, 0.14, 0.8, 0.07, body); lid.position.y = 0.68; kit.add(lid);
-  kit.add(at(rbox(0.16, 0.2, 0.06, 0.03, bodyDeep), 0.0, 0.58, 0.38));   // latch
+  const lid = rbox(0.84, 0.14, 0.8, 0.07, orange); lid.position.y = 0.68; kit.add(lid);
+  kit.add(at(rbox(0.16, 0.24, 0.05, 0.03, clay(0x9a5a22, { roughness: 0.5 })), 0.4, 0.58, 0.0).rotateY(Math.PI / 2));   // latch
   kit.position.set(-0.98, 1.43, 0); g.add(kit);
   shadowed(g);
   return { group: g, wheels, kit };
 }
 
 /* ------------------------------------------------------------------- chibi */
-export function buildChibi({ shirtTex, shirt = COL.lilac, helmet = true, hair = 0x2b2033, pants = COL.dark } = {}) {
+export function buildChibi({ shirtTex, shirt = COL.purple, helmet = true, hair = 0x2b2033, pants = COL.dark } = {}) {
   const g = new THREE.Group();
-  const shirtM = shirtTex ? new THREE.MeshPhysicalMaterial({ map: shirtTex, roughness: 0.55, sheen: 0.3, clearcoat: 0.2 }) : clay(shirt, { roughness: 0.55 });
+  const shirtM = shirtTex ? new THREE.MeshPhysicalMaterial({ map: shirtTex, roughness: 0.5, clearcoat: 0.3 }) : clay(shirt, { roughness: 0.55 });
   const sleeveM = clay(shirt, { roughness: 0.55 });
   const skin = clay(COL.skin, { roughness: 0.5, clearcoat: 0.3 });
   const black = clay(COL.dark, { roughness: 0.55 });
   const pantsM = clay(pants, { roughness: 0.6 });
   // torso (origin = ground between the feet when standing)
   const torso = cap(0.3, 0.3, shirtM); torso.position.y = 1.08; torso.scale.set(1, 1, 0.9); g.add(torso);
+  // black vest straps over the jacket, like the reference
+  [0.16, -0.16].forEach((z) => { const st = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.065, 12, 40, Math.PI * 1.1), black); st.rotation.set(0, 0, Math.PI * 0.95); st.position.set(0, 1.08, z); st.scale.set(1, 1.15, 1); g.add(st); });
   // head + helmet
   const headG = new THREE.Group(); headG.position.y = 1.78; g.add(headG);
   const face = ball(0.33, skin); headG.add(face);
   const eyeM = new THREE.MeshBasicMaterial({ color: 0x1b1530 });
   [0.11, -0.11].forEach((z) => { const e = cap(0.035, 0.05, eyeM); e.position.set(0.31, 0.02, z); headG.add(e); });
-  const cheek = new THREE.MeshBasicMaterial({ color: 0xf59a8f, transparent: true, opacity: 0.55 });
-  [0.2, -0.2].forEach((z) => { const c = ball(0.05, cheek, 0.4, 0.7, 1); c.position.set(0.27, -0.09, z); headG.add(c); });
   if (helmet) {
-    const hm = clay(COL.lilac, { roughness: 0.25, clearcoat: 1 });
+    const hm = clay(COL.purple, { roughness: 0.28, clearcoat: 1, sheen: 0 });
     // shell with a face opening toward +x
     const shell = new THREE.Mesh(new THREE.SphereGeometry(0.42, 48, 32, Math.PI * 1.2, Math.PI * 1.6), hm); headG.add(shell);
     const rim = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.05, 16, 48), black); rim.rotation.y = Math.PI / 2; rim.position.x = 0.25; rim.scale.set(1, 1.05, 1); headG.add(rim);

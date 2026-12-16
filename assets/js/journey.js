@@ -33,6 +33,7 @@ function init(host) {
 
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.6;
   scene.fog = new THREE.Fog(0xf6f3ff, 26, 60);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
 
@@ -185,16 +186,18 @@ function init(host) {
 
   /* ---------------- scooter + phlebotomist (clay toy style) ---------------- */
   const shirtTex = canvasTex(1024, 512, (x, w, h) => {
-    x.fillStyle = "#8a6cff"; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#6a3cf0"; x.fillRect(0, 0, w, h);
     txt(x, "medz", w * 0.75, h * 0.52, 800, 118, "#ffffff", "center");           // back
-    txt(x, "LAB TEAM", w * 0.75, h * 0.64, 700, 34, "#ece6ff", "center");
+    txt(x, "LAB TEAM", w * 0.75, h * 0.64, 700, 34, "#d9ccff", "center");
     logo(x, w * 0.25 - 30, h * 0.4, 60);                                         // front chest
   });
   const boxTex = canvasTex(512, 512, (x, w, h) => {
-    x.fillStyle = "#fdfcff"; x.fillRect(0, 0, w, h);
-    logo(x, w / 2 - 150, 120, 100); txt(x, "medz", w / 2 + 62, 198, 800, 100, "#1b1530", "center");
-    txt(x, "Home sample kit", w / 2, 300, 700, 42, "#4b4466", "center");
-    rr(x, w / 2 - 150, 340, 300, 56, 28, "#ece6ff"); txt(x, "Sealed  |  Single use", w / 2, 378, 700, 28, "#6343e6", "center");
+    x.fillStyle = "#f59a12"; x.fillRect(0, 0, w, h);
+    // white capsule mark, like the icon on the reference box
+    x.save(); x.translate(w / 2, 190); x.rotate(-0.6);
+    rr(x, -95, -42, 190, 84, 42, "#ffffff"); x.fillStyle = "#ffe2ad"; x.beginPath(); x.roundRect(0, -42, 95, 84, [0, 42, 42, 0]); x.fill();
+    x.restore();
+    txt(x, "medz", w / 2, 360, 800, 112, "#ffffff", "center");
   });
   const sc = buildScooter({ boxTex }); const scooter = sc.group; const wheels = sc.wheels;
   const R = buildChibi({ shirtTex }); const rider = R.group;
@@ -248,15 +251,16 @@ function init(host) {
   const chipB = chip((x, w, h) => { x.clearRect(0, 0, w, h);
     check(x, 84, 105, 46, "#0f7f58");
     txt(x, "Report ready", 154, 92, 800, 34, "#1b1530"); txt(x, "All values normal", 154, 140, 600, 28, "#0f7f58"); });
-  const propDrop = buildOrgan("blood", 1.0), propHeart = buildOrgan("heart", 0.85);
-  const hero = new THREE.Group(); hero.add(chipA, chipB, propDrop, propHeart); scene.add(hero);
+  const propDrop = buildOrgan("blood", 1.0);
+  const hero = new THREE.Group(); hero.add(chipA, chipB, propDrop); scene.add(hero);
   function placeHero() {
     if (portrait) {
       chipA.position.set(-7.95, 2.95, 0.6); chipB.position.set(-5.95, 0.85, 0.7); chipA.userData.s = chipB.userData.s = 0.7;
-      propDrop.position.set(-5.55, 3.75, -1.1); propHeart.position.set(-8.45, 1.15, -1.1); propDrop.userData.s = 0.62; propHeart.userData.s = 0.62;
+      propDrop.position.set(-5.55, 3.75, -1.1); propDrop.userData.s = 0.62;
     } else {
-      chipA.position.set(-8.75, 3.25, 0.6); chipB.position.set(-8.55, 0.95, 0.7); chipA.userData.s = chipB.userData.s = 0.95;
-      propDrop.position.set(-5.55, 3.85, -1.5); propHeart.position.set(-5.5, 0.55, -1.5); propDrop.userData.s = 0.62; propHeart.userData.s = 0.62;
+      if (camera.aspect < 1.3) { chipA.position.set(-7.4, 3.65, 0.6); chipB.position.set(-6.3, 0.7, 0.7); chipA.userData.s = chipB.userData.s = 0.72; }
+      else { chipA.position.set(-8.75, 3.25, 0.6); chipB.position.set(-8.55, 0.95, 0.7); chipA.userData.s = chipB.userData.s = 0.95; }
+      propDrop.position.set(-5.55, 3.85, -1.5); propDrop.userData.s = 0.62;
     }
     chipA.userData.y = chipA.position.y; chipB.userData.y = chipB.position.y;
   }
@@ -268,20 +272,34 @@ function init(host) {
   const RIDE = [0.38, 0.72], X0 = 1, X1 = 22.6;
   const follow = (sx) => ({ pos: V(sx - 5.0, 3.1, 5.6), look: V(sx + 1.4, 0.8, -0.4) });
   let portrait = false;
+  // Frame the app phone (3.5 tall, 1.72 wide, centre y=2) so it fills a set share of the
+  // screen at a set spot, whatever the window shape: laptop, tall phone, narrow window.
+  const PH = 3.5, PW = 1.72;
+  function framePhone(x0, fracH, top, left) {
+    const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    fracH = Math.min(fracH, (0.78 * PH * camera.aspect) / PW);           // never wider than 78% of the screen
+    const H = PH / fracH, W = H * camera.aspect, d = H / (2 * t);
+    const look = V(x0 - (left - 0.5) * W, 2.0 - (0.5 - top) * H, 0);
+    return { pos: look.clone().add(V(0, 0, d)), look };
+  }
   function keysA() {
+    const narrow = camera.aspect < 1.3;
+    const hero = portrait ? framePhone(-7, 0.4, 0.28, 0.5) : framePhone(-7, narrow ? 0.58 : 0.66, 0.52, narrow ? 0.76 : 0.74);
+    const stage = portrait ? framePhone(-7, 0.48, 0.36, 0.5) : framePhone(-7, 0.6, 0.37, 0.5);
     return [
-      { p: 0.0, pos: portrait ? V(-7, 0.5, 5.7) : V(-7.9, 2.0, 6.4), look: portrait ? V(-7, 0.32, 0) : V(-9.2, 2.0, 0) },
-      { p: 0.09, pos: portrait ? V(-7, 1.2, 6.0) : V(-7, 1.55, 6.3), look: portrait ? V(-7, 1.0, 0) : V(-7, 1.25, 0) },
-      { p: 0.27, pos: portrait ? V(-7, 1.2, 6.0) : V(-7, 1.55, 6.3), look: portrait ? V(-7, 1.0, 0) : V(-7, 1.25, 0) },
+      { p: 0.0, ...hero },
+      { p: 0.09, ...stage },
+      { p: 0.27, ...stage },
       { p: 0.36, ...follow(X0) },
     ];
   }
+  const endFrame = () => { const f = framePhone(32, portrait ? 0.48 : 0.6, portrait ? 0.36 : 0.37, 0.5); f.pos.y += 0.2; f.look.y += 0.2; return f; };
   const keysB = () => [
     { p: RIDE[1], ...follow(X1) },
     { p: 0.8, pos: V(21.6, 4.2, 7.2), look: V(26.9, 1.8, -2.4) },
     { p: 0.88, pos: V(23.4, 3.4, 5.6), look: V(27.6, 1.6, -2.2) },
-    { p: 0.96, pos: V(32, 1.75, 6.4), look: V(32, 1.45, 0) },
-    { p: 1.0, pos: V(32, 1.75, 6.4), look: V(32, 1.45, 0) },
+    { p: 0.96, ...endFrame() },
+    { p: 1.0, ...endFrame() },
   ];
   function interp(keys, p, outPos, outLook) {
     let i = 0; while (i < keys.length - 2 && p > keys[i + 1].p) i++;
@@ -321,7 +339,7 @@ function init(host) {
       chipA.scale.setScalar(e * chipA.userData.s); chipB.scale.setScalar(e * chipB.userData.s);
       chipA.position.y = chipA.userData.y + Math.sin(t * 1.4) * 0.06; chipB.position.y = chipB.userData.y + Math.sin(t * 1.4 + 2) * 0.06;
       chipA.rotation.set(0.05, 0.22 + Math.sin(t * 0.8) * 0.05, -0.04); chipB.rotation.set(0.05, -0.18 + Math.sin(t * 0.8 + 1) * 0.05, 0.03);
-      propDrop.rotation.y = t * 0.7; propDrop.scale.setScalar(e * propDrop.userData.s); propHeart.rotation.y = -t * 0.6; propHeart.scale.setScalar(e * propHeart.userData.s * (1 + Math.sin(t * 5) * 0.03));
+      propDrop.rotation.y = t * 0.7; propDrop.scale.setScalar(e * propDrop.userData.s);
     }
     clouds.forEach((c) => (c.position.x = c.userData.x0 + Math.sin(t * c.userData.k) * 0.8));
     // scooter travel
