@@ -598,3 +598,4 @@ h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; 
   .journey-hero .hero-points { display: none; }
   .journey-hero .lede { font-size: 14.5px; }
 }
+@media (max-width: 900px) and (orientation: portrait) and (max-height: 680px) { .journey-hero .lede { display: none; } .journey-hero .h1 { margin-bottom: 16px; } }

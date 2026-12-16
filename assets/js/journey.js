@@ -257,8 +257,10 @@ function init(host) {
   const propDrop = buildOrgan("blood", 1.0);
   const hero = new THREE.Group(); hero.add(chipA, chipB, propDrop); scene.add(hero);
   function placeHero() {
-    if (portrait) {
-      chipA.position.set(-7.95, 2.95, 0.6); chipB.position.set(-5.95, 0.85, 0.7); chipA.userData.s = chipB.userData.s = 0.7;
+    if (slot.stacked) {
+      const halfW = (3.5 / slot.fracH) * camera.aspect / 2, cs = Math.min(0.7, (halfW * 2) / 1.86 * 0.42);
+      const off = Math.max(0.3, halfW - 0.93 * cs - 0.08);
+      chipA.position.set(-7 - Math.min(0.95, off), 3.0, 0.6); chipB.position.set(-7 + Math.min(1.05, off), 0.85, 0.7); chipA.userData.s = chipB.userData.s = cs;
       propDrop.position.set(-5.55, 3.75, -1.1); propDrop.userData.s = 0.62;
     } else {
       if (camera.aspect < 1.3) { chipA.position.set(-7.4, 3.65, 0.6); chipB.position.set(-6.3, 0.7, 0.7); chipA.userData.s = chipB.userData.s = 0.72; }
@@ -285,9 +287,27 @@ function init(host) {
     const look = V(x0 - (left - 0.5) * W, 2.0 - (0.5 - top) * H, 0);
     return { pos: look.clone().add(V(0, 0, d)), look };
   }
+  // Where the hero text leaves room. When the text sits under the phone (phones, tablets,
+  // narrow windows), fit the 3D phone into the gap between the header and the text.
+  const slot = { stacked: false, fracH: 0.4, top: 0.28 };
+  function measure() {
+    const hb = host.getBoundingClientRect(), H = hb.height; if (!H) return;
+    const heroEl = document.querySelector(".journey-hero");
+    const first = heroEl && heroEl.firstElementChild; if (!first) return;
+    const fb = first.getBoundingClientRect();
+    const textW = Array.from(heroEl.children).reduce((m, c) => Math.max(m, c.getBoundingClientRect().width), 0);
+    slot.stacked = textW > hb.width * 0.6 || portrait;
+    if (!slot.stacked) return;
+    const header = document.querySelector(".header");
+    const top = (header ? header.getBoundingClientRect().height : 64) + 14;
+    const bottom = fb.top - hb.top - 16;
+    const gap = Math.max(H * 0.18, bottom - top);
+    slot.fracH = Math.min(0.62, (gap / H) * 0.94);
+    slot.top = (top + gap / 2) / H;
+  }
   function keysA() {
     const narrow = camera.aspect < 1.3;
-    const hero = portrait ? framePhone(-7, 0.4, 0.28, 0.5) : framePhone(-7, narrow ? 0.58 : 0.66, 0.52, narrow ? 0.76 : 0.74);
+    const hero = slot.stacked ? framePhone(-7, slot.fracH, slot.top, 0.5) : framePhone(-7, narrow ? 0.58 : 0.66, 0.52, narrow ? 0.76 : 0.74);
     const stage = portrait ? framePhone(-7, 0.48, 0.36, 0.5) : framePhone(-7, 0.6, 0.37, 0.5);
     return [
       { p: 0.0, ...hero },
@@ -319,7 +339,7 @@ function init(host) {
     camera.aspect = w / h;
     portrait = camera.aspect < 0.9;
     camera.fov = portrait ? 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(21)) * 0.9 / camera.aspect) * 180 / Math.PI : 40;
-    camera.updateProjectionMatrix(); placeHero();
+    camera.updateProjectionMatrix(); measure(); placeHero();
     if (REDUCE) draw(0, 0);
   }
   new ResizeObserver(resize).observe(host);
@@ -392,4 +412,6 @@ function init(host) {
   function kick() { if (REDUCE) { draw(0, 0); return; } if (!running && visible && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
   if (REDUCE) addEventListener("scroll", () => requestAnimationFrame(() => draw(0, 0)), { passive: true });
   resize(); kick();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  addEventListener("orientationchange", () => setTimeout(resize, 250));
 }
