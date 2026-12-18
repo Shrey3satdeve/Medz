@@ -408,7 +408,7 @@
       if (placed) return;
       const lines = cartLines();
       if (!lines.length) {
-        co.innerHTML = `<div class="done"><div class="ok" style="background:var(--soft-2);color:var(--lilac-dark)">${icon("shopping-bag")}</div><h1>Your cart is empty</h1><p>Book a test or add medicines, then come back here.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap"><a class="btn" href="lab-tests.html">Book a lab test</a><a class="btn btn-ghost" href="pharma.html">Shop medicines</a></div></div>`;
+        co.innerHTML = `<div class="done"><div class="ok" style="background:var(--soft-2);color:var(--lilac-dark)">${icon("shopping-bag")}</div><h1>Your cart is empty</h1><p>Pick a test or a health checkup, then come back here.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap"><a class="btn" href="lab-tests.html">Book a lab test</a><a class="btn btn-ghost" href="lab-tests.html#packages">Health checkups</a></div></div>`;
         return;
       }
       const hasTest = lines.some(({ p }) => isTest(p)), hasGoods = lines.some(({ p }) => !isTest(p)), hasRx = lines.some(({ p }) => p.rx);
