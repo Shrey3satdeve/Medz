@@ -208,11 +208,34 @@
   function pkgCard(p) {
     return `<article class="pkg${p.featured ? " featured" : ""}">
       ${organImg(p).replace('class="organ"', 'class="organ pkg-art"')}
-      ${p.featured ? `<span class="tag pick">Best value</span>` : ""}
+      ${p.featured ? `<span class="tag pick">Best value</span>` : p.for ? `<span class="tag for">${esc(p.for)}</span>` : ""}
       <h3>${esc(p.name)}</h3><p class="count">${p.tests}+ tests, free home collection</p>
       <ul>${p.includes.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>
       <div class="pcard-foot">${priceHTML(p)}${ctrl(p)}</div></article>`;
   }
+
+  const words = (p) => [p.name, p.short, p.cat, p.desc, p.organLabel || "", (p.aka || []).join(" "), (p.includes || []).join(" ")].join(" ").toLowerCase();
+  const CONCERNS = window.MEDZ_CONCERNS || [];
+  const concernById = Object.fromEntries(CONCERNS.map((c) => [c.id, c]));
+
+  /* ---------- "what's bothering you?" tiles ---------- */
+  $$("[data-concerns]").forEach((el) => {
+    el.innerHTML = CONCERNS.map((c) => `<a class="concern" href="lab-tests.html?concern=${c.id}#catalog"><span class="concern-ico"><img src="assets/img/organs/${c.organ}.webp" alt="" width="64" height="64" loading="lazy"></span><span>${esc(c.label)}</span></a>`).join("");
+  });
+
+  /* ---------- pincode check ---------- */
+  const PINS = CFG.SERVICE_PINS || [];
+  const pinOk = (pin) => !PINS.length || PINS.some((x) => pin.startsWith(x));
+  $$("[data-pincheck]").forEach((f) => {
+    const inp = f.querySelector("input"), out = f.querySelector("[data-pin-out]");
+    f.addEventListener("submit", (e) => {
+      e.preventDefault(); const pin = inp.value.replace(/\D/g, "");
+      out.hidden = false;
+      if (!/^\d{6}$/.test(pin)) { out.className = "pin-out bad"; out.textContent = "Enter a 6-digit pincode."; return; }
+      if (pinOk(pin)) { out.className = "pin-out good"; out.innerHTML = `${icon("circle-check")} Yes, we collect samples at ${esc(pin)}. Free home collection.`; store.set("medz.pin.v1", pin); }
+      else { out.className = "pin-out bad"; out.innerHTML = `${icon("map-pin")} Not yet at ${esc(pin)}. We’re in ${esc(CFG.CITY || "our city")} for now and adding areas soon.`; }
+    });
+  });
 
   /* ---------- catalogue grids ---------- */
   $$("[data-grid]").forEach((grid) => {
@@ -225,20 +248,37 @@
     const chips = grid.dataset.static ? [] : $$("[data-filter]", scope);
     const note = grid.dataset.static ? null : $("[data-results]", scope);
     let cat = "All";
+    let concern = !grid.dataset.static && kind === "test" ? concernById[new URLSearchParams(location.search).get("concern")] || null : null;
     const q0 = new URLSearchParams(location.search).get("q");
     if (input && q0) input.value = q0;
     const card = kind === "test" ? testCard : kind === "pkg" ? pkgCard : productCard;
     function render() {
       const q = (input ? input.value : "").trim().toLowerCase();
-      const pool = cat === "Packages" ? catalog.filter((p) => p.kind === "pkg") : items;
-      const list = pool.filter((p) => (cat === "All" || cat === "Packages" || p.cat === cat) && (!q || [p.name, p.short, p.cat, p.desc, p.organLabel || ""].join(" ").toLowerCase().includes(q))).slice(0, limit);
+      const pool = concern ? concern.ids.map((id) => byId[id]).filter(Boolean) : cat === "Packages" ? catalog.filter((p) => p.kind === "pkg") : items;
+      const list = pool.filter((p) => (concern || cat === "All" || cat === "Packages" || p.cat === cat) && (!q || words(p).includes(q))).slice(0, limit);
       grid.classList.toggle("is-pkgs", cat === "Packages");
-      grid.innerHTML = list.length ? list.map(cat === "Packages" ? pkgCard : card).join("") :
+      const cchips = grid.dataset.static ? null : $("[data-concern-chips]", scope);
+      if (cchips) $$("[data-concern]", cchips).forEach((b) => b.setAttribute("aria-pressed", String(!!concern && b.dataset.concern === concern.id)));
+      const cnote = grid.dataset.static ? null : $("[data-concern-note]", scope);
+      if (cnote) cnote.hidden = !concern;
+      if (concern && title) title.textContent = concern.label;
+      grid.innerHTML = list.length ? list.map((p) => (p.kind === "pkg" ? pkgCard(p) : card(p))).join("") :
         `<div class="no-results"><b>No match for “${esc(q)}”${cat !== "All" ? " in " + esc(cat) : ""}.</b><br>Try another name, or <button class="link" data-clear>see everything</button>.</div>`;
       if (note) note.textContent = q ? `${list.length} match${list.length === 1 ? "" : "es"} for “${q}”` : `${list.length} ${cat === "Packages" ? "package" : "test"}${list.length === 1 ? "" : "s"}`;
     }
     const title = $("[data-cat-title]", scope), main = $("[data-cat-main]", scope);
+    const cchips = $("[data-concern-chips]", scope);
+    if (cchips && !grid.dataset.static) {
+      cchips.innerHTML = CONCERNS.map((c) => `<button type="button" class="chip" data-concern="${c.id}" aria-pressed="false">${esc(c.label)}</button>`).join("");
+      $$("[data-concern]", cchips).forEach((b) => b.addEventListener("click", () => {
+        concern = concern && concern.id === b.dataset.concern ? null : concernById[b.dataset.concern];
+        if (!concern && title) title.textContent = (chips.find((x) => x.getAttribute("aria-pressed") === "true") || {}).dataset?.title || "All tests";
+        history.replaceState(null, "", concern ? `?concern=${concern.id}#catalog` : location.pathname + "#catalog");
+        render(); if (main) main.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+    }
     chips.forEach((c) => c.addEventListener("click", () => {
+      concern = null;
       cat = c.dataset.filter; chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
       if (title) title.textContent = c.dataset.title || cat;
       render();
@@ -254,7 +294,7 @@
   function routeSearch(q, prefer) {
     q = q.trim(); if (!q) return;
     const ql = q.toLowerCase();
-    const hit = catalog.find((p) => p.kind !== "pkg" && [p.name, p.short, p.cat].join(" ").toLowerCase().includes(ql));
+    const hit = catalog.find((p) => words(p).includes(ql));
     const kind = prefer || (hit ? hit.kind : "test");
     const page = "lab-tests.html";
     location.href = `${page}?q=${encodeURIComponent(q)}#catalog`;
@@ -279,6 +319,7 @@
           <span class="tag ${p.fasting ? "tag-amber" : "tag-green"}">${p.fasting ? "Fasting needed" : "No fasting"}</span>
           <h1>${esc(p.name)}</h1>
           ${p.organLabel ? `<p class="organ-line">Checks your <b>${esc(p.organLabel.toLowerCase())}</b></p>` : ""}<p class="lede">${esc(p.about)}</p>
+          ${p.aka ? `<p class="aka">Also called: ${p.aka.map(esc).join(", ")}</p>` : ""}
           <div class="facts">
             <div><small>Parameters</small><b>${p.params}</b></div>
             <div><small>Report</small><b>${esc(p.tat)}</b></div>
@@ -292,8 +333,10 @@
             ${p.notFor ? `<div class="fit-box no"><h2>${icon("x")}What it is not for</h2><p>${esc(p.notFor.replace(/^Not for /, "").replace(/^./, (c) => c.toUpperCase()))}.</p><p class="muted">Not sure which test you need? Ask us on WhatsApp or check with your doctor.</p></div>` : ""}</div>
             <h2>How it works</h2><ul><li>Book a slot and share your address.</li><li>A trained phlebotomist visits with sealed, single-use kits.</li><li>Your sample is processed at an accredited partner lab.</li><li>The report reaches your account and email${p.tat ? `, usually ${p.tat.toLowerCase() === "same day" ? "the same day" : "within " + p.tat.toLowerCase()}` : ""}.</li></ul>
           </div>
+          ${p.id === "t-cbc" || p.cat === "Blood" ? `<a class="sample-link" href="sample-report.html">${icon("file-text")}<span><b>See a sample report</b><small>How to read your results, in simple words</small></span></a>` : ""}
           <p class="disclaimer">This information is general and not a diagnosis. Please discuss your results with a doctor.</p>
         </div>
+        <div class="buybar">${priceHTML(p)}${ctrl(p)}</div>
         <aside class="buybox">
           ${priceHTML(p)}
           <p class="note">Includes free home sample collection${p.centre ? " (X-ray is done at a partner centre)" : ""}.</p>
@@ -355,6 +398,12 @@
     const fmtDay = new Intl.DateTimeFormat("en-IN", { weekday: "short" }), fmtDate = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" });
     for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() + i); days.push(d); }
     let day = 0, slot = null, placed = false;
+    const slotStart = (txt) => { const m = /(\d+)\s*[–-]\s*(\d+)\s*(am|pm)/i.exec(txt); if (!m) return 0; const end = (+m[2] % 12) + (m[3].toLowerCase() === "pm" ? 12 : 0); return end - 2; };
+    const past = (txt) => { const now = new Date(); return day === 0 && slotStart(txt) * 60 < now.getHours() * 60 + now.getMinutes() + 60; };
+    if ((CFG.SLOTS || []).every((x) => { const now = new Date(); return slotStart(x) * 60 < now.getHours() * 60 + now.getMinutes() + 60; })) day = 1;
+    const people = [{ name: "", age: "", sex: "" }];
+    const CHANNEL = CFG.API_BASE ? "api" : CFG.WHATSAPP ? "wa" : CFG.SUPPORT_PHONE ? "phone" : "none";
+    const keepAddr = () => { const g = (id) => { const el = $("#" + id); return el ? el.value : ""; }; if ($("#coName")) store.set(ADDR_KEY, { name: g("coName"), phone: g("coPhone"), line: g("coLine"), area: g("coArea"), pin: g("coPin") }); };
     const draw = () => {
       if (placed) return;
       const lines = cartLines();
@@ -365,30 +414,46 @@
       const hasTest = lines.some(({ p }) => isTest(p)), hasGoods = lines.some(({ p }) => !isTest(p)), hasRx = lines.some(({ p }) => p.rx);
       const fasting = lines.some(({ p }) => isTest(p) && p.fasting);
       const a = store.get(ADDR_KEY, {});
-      const t = totals(lines);
+      if (!a.pin && store.get("medz.pin.v1", "")) a.pin = store.get("medz.pin.v1", "");
+      if (!people[0].name && a.name) people[0].name = a.name;
+      const n = hasTest ? people.length : 1;
+      const t = totals(lines.map(({ p, n: q }) => ({ p, n: isTest(p) ? q * n : q })));
       const online = !!CFG.RAZORPAY_KEY;
-      co.innerHTML = `<div class="checkout">
+      const step = (() => { let k = 0; return () => ++k; })();
+      co.innerHTML = `${CHANNEL === "none" ? `<div class="notice">${icon("clock")}<div><b>Online booking opens soon in ${esc(CFG.CITY || "your city")}.</b><p>You can look around and plan your tests. We can’t take an order on the website yet.</p></div></div>` : ""}<div class="checkout">
         <form id="coForm" novalidate>
-          <div class="co-step"><h2><span class="n">1</span>Contact and address</h2>
+          ${hasTest ? `<div class="co-step"><h2><span class="n">${step()}</span>Who is the test for?</h2>
+            <p class="muted" style="margin:-4px 0 14px">Age and gender help the lab use the right normal ranges. Add family members to book for them too.</p>
+            ${people.map((pp, i) => `<div class="person" data-person="${i}">
+              <div class="person-head"><b>${i === 0 ? "Person 1" : "Person " + (i + 1)}</b>${i ? `<button type="button" class="link" data-rm="${i}">Remove</button>` : ""}</div>
+              <div class="form-grid three">
+                <div class="field"><label for="pn${i}">Name</label><input id="pn${i}" data-pf="name" value="${esc(pp.name)}" autocomplete="${i ? "off" : "name"}"><span class="err">Enter a name</span></div>
+                <div class="field"><label for="pa${i}">Age</label><input id="pa${i}" data-pf="age" inputmode="numeric" maxlength="3" value="${esc(pp.age)}"><span class="err">Enter age</span></div>
+                <div class="field"><label for="ps${i}">Gender</label><select id="ps${i}" data-pf="sex"><option value="">Select</option>${["Female", "Male", "Other"].map((g) => `<option${pp.sex === g ? " selected" : ""}>${g}</option>`).join("")}</select><span class="err">Select gender</span></div>
+              </div></div>`).join("")}
+            ${people.length < 5 ? `<button type="button" class="btn btn-ghost btn-sm" data-add-person>${icon("plus")} Add family member</button>` : ""}
+            ${people.length > 1 ? `<p class="muted" style="margin-top:10px">All tests in your cart are booked for each person. One visit, same slot.</p>` : ""}
+          </div>` : ""}
+          <div class="co-step"><h2><span class="n">${step()}</span>Contact and address</h2>
             <div class="form-grid">
               <div class="field"><label for="coName">Full name</label><input id="coName" autocomplete="name" required value="${esc(a.name || (user && user.name) || "")}"><span class="err">Enter your name</span></div>
               <div class="field"><label for="coPhone">Mobile number</label><input id="coPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number" required value="${esc(a.phone || "")}"><span class="err">Enter a 10-digit mobile number</span></div>
               <div class="field full"><label for="coLine">House, building, street</label><input id="coLine" autocomplete="address-line1" required value="${esc(a.line || "")}"><span class="err">Enter your address</span></div>
               <div class="field"><label for="coArea">Area or landmark</label><input id="coArea" autocomplete="address-line2" value="${esc(a.area || "")}"></div>
-              <div class="field"><label for="coPin">Pincode</label><input id="coPin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required value="${esc(a.pin || "")}"><span class="err">Enter a 6-digit pincode</span></div>
+              <div class="field"><label for="coPin">Pincode</label><input id="coPin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required value="${esc(a.pin || "")}"><span class="err" data-pin-err>Enter a 6-digit pincode</span></div>
             </div>
           </div>
-          ${hasTest ? `<div class="co-step"><h2><span class="n">2</span>Sample collection slot</h2>
+          ${hasTest ? `<div class="co-step"><h2><span class="n">${step()}</span>Sample collection slot</h2>
             ${fasting ? `<p class="tag tag-amber" style="margin-bottom:14px">${icon("clock")} One of your tests needs fasting. Pick a morning slot.</p>` : ""}
             <div class="days" role="group" aria-label="Day">${days.map((d, i) => `<button type="button" class="day" data-day="${i}" aria-pressed="${i === day}"><small>${i === 0 ? "Today" : i === 1 ? "Tomorrow" : fmtDay.format(d)}</small><b>${d.getDate()}</b></button>`).join("")}</div>
-            <div class="slots" role="group" aria-label="Time">${(CFG.SLOTS || []).map((s) => `<button type="button" class="slot" data-slot="${esc(s)}" aria-pressed="${s === slot}">${esc(s)}</button>`).join("")}</div>
+            <div class="slots" role="group" aria-label="Time">${(CFG.SLOTS || []).map((s) => `<button type="button" class="slot" data-slot="${esc(s)}" aria-pressed="${s === slot}"${past(s) ? " disabled" : ""}>${esc(s)}</button>`).join("")}</div>
             <p class="err" id="slotErr" style="color:var(--red);font-size:13px;margin-top:8px" hidden>Pick a time slot</p>
           </div>` : ""}
-          ${hasRx ? `<div class="co-step"><h2><span class="n">${hasTest ? 3 : 2}</span>Prescription</h2>
+          ${hasRx ? `<div class="co-step"><h2><span class="n">${step()}</span>Prescription</h2>
             <label class="pay-opt drop" data-drop tabindex="0">${icon("upload")}<span><b data-drop-label>Upload your prescription</b><small>Photo or PDF, up to 10 MB. A pharmacist checks it before packing.</small></span><input type="file" accept="image/*,.pdf"></label>
             <p class="err" id="rxErr" style="color:var(--red);font-size:13px" hidden>Add your prescription to continue</p>
           </div>` : ""}
-          <div class="co-step"><h2><span class="n">${1 + (hasTest ? 1 : 0) + (hasRx ? 1 : 0) + 1}</span>Payment</h2>
+          <div class="co-step"><h2><span class="n">${step()}</span>Payment</h2>
             ${online ? `<label class="pay-opt"><input type="radio" name="pay" value="online" checked><span><b>Pay online</b><small>UPI, cards, netbanking via Razorpay</small></span></label>` : ""}
             <label class="pay-opt"><input type="radio" name="pay" value="cod" ${online ? "" : "checked"}><span><b>Pay ${hasTest && !hasGoods ? "at collection" : "on delivery"}</b><small>Cash or UPI to our team${hasTest && hasGoods ? " at collection or delivery" : ""}</small></span></label>
           </div>
@@ -396,13 +461,18 @@
         <aside class="summary">
           <h2>Order summary</h2>
           ${linesHTML(lines, false)}
+          ${hasTest && n > 1 ? `<p class="sum" style="margin-top:8px"><span>Tests booked for</span><span>${n} people</span></p>` : ""}
           <div style="margin-top:12px">${sumHTML(t)}</div>
-          <button class="btn btn-block" type="submit" form="coForm" id="placeBtn">${online ? "Continue to pay " + inr(t.total) : "Place order"}</button>
+          <button class="btn btn-block" type="submit" form="coForm" id="placeBtn"${CHANNEL === "none" ? " disabled" : ""}>${CHANNEL === "none" ? "Booking opens soon" : online ? "Continue to pay " + inr(t.total) : CHANNEL === "wa" ? "Book on WhatsApp" : "Place order"}</button>
+          ${CHANNEL === "wa" ? `<p class="muted" style="font-size:12px;margin-top:10px">WhatsApp opens with your booking details. Tap send to confirm it with our team.</p>` : ""}
           <p class="muted" style="font-size:12px;margin-top:10px">By placing the order you agree to our <a class="link" href="terms.html">terms</a> and <a class="link" href="refund.html">refund policy</a>.</p>
         </aside></div>`;
       $$("[data-drop]", co).forEach((z) => { bindDrop(z); z.querySelector("input").addEventListener("change", () => { const e = $("#rxErr"); if (e) e.hidden = true; }); });
-      $$(".field input", co).forEach((inp) => inp.addEventListener("input", () => inp.closest(".field").classList.remove("has-error")));
-      $$("[data-day]", co).forEach((b) => b.addEventListener("click", () => { day = +b.dataset.day; $$("[data-day]", co).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
+      $$(".field input, .field select", co).forEach((inp) => inp.addEventListener(inp.tagName === "SELECT" ? "change" : "input", () => { inp.closest(".field").classList.remove("has-error"); keepAddr(); }));
+      $$("[data-person]", co).forEach((row) => $$("[data-pf]", row).forEach((inp) => inp.addEventListener(inp.tagName === "SELECT" ? "change" : "input", () => { people[+row.dataset.person][inp.dataset.pf] = inp.value; })));
+      const add = $("[data-add-person]", co); if (add) add.addEventListener("click", () => { keepAddr(); people.push({ name: "", age: "", sex: "" }); draw(); const last = $("#pn" + (people.length - 1)); last && last.focus(); });
+      $$("[data-rm]", co).forEach((b) => b.addEventListener("click", () => { keepAddr(); people.splice(+b.dataset.rm, 1); draw(); }));
+      $$("[data-day]", co).forEach((b) => b.addEventListener("click", () => { keepAddr(); day = +b.dataset.day; if (slot && past(slot)) slot = null; draw(); }));
       $$("[data-slot]", co).forEach((b) => b.addEventListener("click", () => { slot = b.dataset.slot; $$("[data-slot]", co).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); const e = $("#slotErr"); if (e) e.hidden = true; }));
       $("#coForm").addEventListener("submit", (e) => { e.preventDefault(); place({ lines, t, hasTest, hasRx }); });
     };
@@ -413,11 +483,19 @@
       ok = check("coName", v("coName").length > 1) && ok;
       ok = check("coPhone", /^[6-9]\d{9}$/.test(v("coPhone").replace(/\D/g, "").slice(-10))) && ok;
       ok = check("coLine", v("coLine").length > 3) && ok;
-      ok = check("coPin", /^\d{6}$/.test(v("coPin"))) && ok;
+      const pinErr = $("[data-pin-err]", co), pin = v("coPin");
+      if (pinErr) pinErr.textContent = /^\d{6}$/.test(pin) ? `We don’t collect at ${pin} yet. We’re in ${CFG.CITY || "our city"} for now.` : "Enter a 6-digit pincode";
+      ok = check("coPin", /^\d{6}$/.test(pin) && pinOk(pin)) && ok;
+      if (hasTest) people.forEach((pp, i) => {
+        ok = check("pn" + i, pp.name.trim().length > 1) && ok;
+        ok = check("pa" + i, /^\d{1,3}$/.test(pp.age) && +pp.age > 0 && +pp.age < 120) && ok;
+        ok = check("ps" + i, !!pp.sex) && ok;
+      });
       if (hasTest && !slot) { $("#slotErr").hidden = false; ok = false; }
       const rxZone = $("[data-drop]", co);
       if (hasRx && !(rxZone && rxZone.dataset.file)) { $("#rxErr").hidden = false; ok = false; }
-      if (!ok) { const first = $(".has-error input", co) || $("#slotErr:not([hidden])") || $("#rxErr:not([hidden])"); first && first.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      if (CHANNEL === "none") return;
+      if (!ok) { const first = $(".has-error input, .has-error select", co) || $("#slotErr:not([hidden])") || $("#rxErr:not([hidden])"); first && first.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
       const addr = { name: v("coName"), phone: v("coPhone").replace(/\D/g, "").slice(-10), line: v("coLine"), area: v("coArea"), pin: v("coPin") };
       store.set(ADDR_KEY, addr);
       const pay = (co.querySelector("input[name=pay]:checked") || {}).value || "cod";
@@ -425,7 +503,7 @@
         ref: "MZ" + Date.now().toString(36).toUpperCase().slice(-6),
         at: new Date().toISOString(),
         items: lines.map(({ p, n }) => ({ id: p.id, name: p.name, qty: n, price: p.price })),
-        totals: t, address: addr, pay,
+        totals: t, address: addr, pay, people: hasTest ? people.map((pp) => ({ ...pp })) : [],
         slot: hasTest ? { day: days[day].toDateString(), time: slot } : null,
         status: "Requested",
       };
@@ -441,13 +519,25 @@
             order.status = "Paid";
           }
         }
+        let waUrl = "";
+        if (CHANNEL === "wa") {
+          const fmt = new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short" });
+          const msg = [`Hi Medz, I'd like to book a home sample collection.`, `Booking ${order.ref}`,
+            `Tests: ${order.items.map((i) => i.name + (i.qty > 1 ? " x" + i.qty : "")).join(", ")}`,
+            order.people.length ? `For: ${order.people.map((pp) => `${pp.name} (${pp.age}, ${pp.sex})`).join("; ")}` : "",
+            order.slot ? `Slot: ${fmt.format(new Date(order.slot.day))}, ${order.slot.time}` : "",
+            `Address: ${[addr.line, addr.area, addr.pin].filter(Boolean).join(", ")}`, `Phone: ${addr.phone}`, `Total: ${inr(t.total)} (pay at collection)`].filter(Boolean).join("\n");
+          waUrl = `https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
+          window.open(waUrl, "_blank", "noopener");
+        }
         const all = store.get(ORDERS_KEY, []); all.unshift(order); store.set(ORDERS_KEY, all);
         placed = true;
         window.medzCart.clear();
         co.innerHTML = `<div class="done"><div class="ok">${icon("check")}</div>
-          <h1>${CFG.API_BASE ? "Order placed" : "Order request received"}</h1>
-          <p>${CFG.API_BASE ? "We’ve sent the details to your phone." : "Our team will call you on " + esc(addr.phone) + " to confirm the order."}${order.slot ? " Sample collection: " + esc(new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "short" }).format(new Date(order.slot.day))) + ", " + esc(order.slot.time) + "." : ""}</p>
+          <h1>${CHANNEL === "api" ? "Order placed" : CHANNEL === "wa" ? "Almost done: send it on WhatsApp" : "Almost done: call us to confirm"}</h1>
+          <p>${CHANNEL === "api" ? "We’ve sent the details to your phone." : CHANNEL === "wa" ? "We opened WhatsApp with your booking. Tap send so our team gets it and confirms your slot." : "Call us on " + esc(CFG.SUPPORT_PHONE) + " and share your order ID. We confirm your slot on the call."}${order.slot ? " Sample collection: " + esc(new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "short" }).format(new Date(order.slot.day))) + ", " + esc(order.slot.time) + "." : ""}</p>
           <span class="ref">Order ID ${esc(order.ref)}</span>
+          ${CHANNEL === "wa" ? `<p><a class="btn" href="${esc(waUrl)}" target="_blank" rel="noopener">${icon("message-circle")} Open WhatsApp again</a></p>` : CHANNEL === "phone" ? `<p><a class="btn" href="tel:${esc(CFG.SUPPORT_PHONE.replace(/\s/g, ""))}">${icon("phone")} Call ${esc(CFG.SUPPORT_PHONE)}</a></p>` : ""}
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="profile.html#orders">View my orders</a><a class="btn btn-ghost" href="index.html">Back to home</a></div></div>`;
         scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {

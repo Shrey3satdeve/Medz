@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lab tests at home — Medz</title>
 <meta name="description" content="Book blood tests and health checkups with free home sample collection. Reports usually within 24 hours.">
-<link rel="canonical" href="https://medz.vercel.app/lab-tests.html">
+<link rel="canonical" href="https://medz.co.in/lab-tests.html">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Medz">
 <meta property="og:title" content="Lab tests at home — Medz">
 <meta property="og:description" content="Book blood tests and health checkups with free home sample collection. Reports usually within 24 hours.">
-<meta property="og:url" content="https://medz.vercel.app/lab-tests.html">
-<meta property="og:image" content="https://medz.vercel.app/assets/img/og.jpg">
+<meta property="og:url" content="https://medz.co.in/lab-tests.html">
+<meta property="og:image" content="https://medz.co.in/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -68,6 +68,7 @@
     <p class="lede">Choose a test, pick a time, and a trained phlebotomist comes to you. Free collection, reports usually within 24 hours.</p>
     <form class="searchbar" onsubmit="event.preventDefault();document.getElementById('catalog').scrollIntoView({behavior:'smooth'})"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg><label class="sr-only" for="ps">Search tests</label><input id="ps" type="search" placeholder="Search CBC, thyroid, HbA1c, vitamin D" data-search autocomplete="off"></form>
     <ul class="hero-points"><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>Free home collection</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>Slots from 6 am</li><li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#circle-check"></use></svg>Pay after collection</li></ul>
+    <form class="pincheck inline" data-pincheck><label class="sr-only" for="pinLab">Pincode</label><div class="pin-row"><input id="pinLab" inputmode="numeric" maxlength="6" placeholder="Check your pincode" autocomplete="postal-code"><button class="btn btn-ghost" type="submit">Check</button></div><p class="pin-out" data-pin-out hidden aria-live="polite"></p></form>
   </div>
   <div class="page-art"><img src="assets/img/tube.webp" alt="" width="343" height="892" style="height:100%;width:auto;margin:auto;animation:drift 7s ease-in-out infinite"></div>
 </div></section>
@@ -76,7 +77,9 @@
   <div class="cat-shell">
     <nav class="cat-side" role="group" aria-label="Test categories"><button class="cat-item" data-filter="All" data-title="All tests" aria-pressed="true"><span class="cat-ico"><img src="assets/img/organs/pack.webp" alt="" width="56" height="56" loading="lazy"></span><span class="cat-name">All tests</span></button><button class="cat-item" data-filter="Blood" data-title="Blood" aria-pressed="false"><span class="cat-ico"><img src="assets/img/organs/blood.webp" alt="" width="56" height="56" loading="lazy"></span><span class="cat-name">Blood</span></button><button class="cat-item" data-filter="Heart" data-title="Heart" aria-pressed="false"><span class="cat-ico"><img src="assets/img/organs/heart.webp" alt="" width="56" height="56" loading="lazy"></span><span class="cat-name">Heart</span></button><button class="cat-item" data-filter="Diabetes" data-title="Diabetes" aria-pressed="false"><span class="cat-ico"><img src="assets/img/organs/sugar.webp" alt="" width="56" height="56" loading="lazy"></span><span class="cat-name">Diabetes</span></button><button class="cat-item" data-filter="Thyroid" data-title="Thyroid" aria-pressed="false"><span class="cat-ico"><img src="assets/img/organs/thyroid.webp" alt="" width="56" height="56" loading="lazy"></span><span class="cat-name">Thyroid</span></button><button class="cat-item" data-filter="Liver" data-title="Liver" aria-pressed="false"><span class="cat-ico"><img src="assets/img/organs/liver.webp" alt="" width="56" height="56" loading="lazy"></span><span class="cat-name">Liver</span></button><button class="cat-item" data-filter="Kidney" data-title="Kidney" aria-pressed="false"><span class="cat-ico"><img src="assets/img/organs/kidney.webp" alt="" width="56" height="56" loading="lazy"></span><span class="cat-name">Kidney</span></button><button class="cat-item" data-filter="Vitamins" data-title="Vitamins" aria-pressed="false"><span class="cat-ico"><img src="assets/img/organs/bone.webp" alt="" width="56" height="56" loading="lazy"></span><span class="cat-name">Vitamins</span></button><button class="cat-item" data-filter="Urine" data-title="Urine" aria-pressed="false"><span class="cat-ico"><img src="assets/img/organs/urine.webp" alt="" width="56" height="56" loading="lazy"></span><span class="cat-name">Urine</span></button><button class="cat-item" data-filter="Imaging" data-title="X-ray" aria-pressed="false"><span class="cat-ico"><img src="assets/img/organs/lungs.webp" alt="" width="56" height="56" loading="lazy"></span><span class="cat-name">X-ray</span></button><button class="cat-item" data-filter="Packages" data-title="Health packages" aria-pressed="false"><span class="cat-ico"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#clipboard-list"></use></svg></span><span class="cat-name">Packages</span></button></nav>
     <div class="cat-main" data-cat-main>
+      <div class="concern-bar"><span>Not sure which test? Pick what’s bothering you</span><div class="chip-row" data-concern-chips></div></div>
       <div class="cat-head"><h2 data-cat-title>All tests</h2><p class="results-note" data-results aria-live="polite"></p></div>
+      <p class="concern-note" data-concern-note hidden><svg class="i" aria-hidden="true"><use href="assets/icons.svg#info"></use></svg> A general guide, not a diagnosis. If you have a doctor’s prescription, book the tests on it.</p>
       <div class="grid" data-grid="test"></div>
     </div>
   </div>

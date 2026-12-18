@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Medz — blood tests at home, reports on your phone</title>
 <meta name="description" content="Book blood tests with free home sample collection. A trained phlebotomist comes to you and reports reach your phone, usually within 24 hours.">
-<link rel="canonical" href="https://medz.vercel.app/">
+<link rel="canonical" href="https://medz.co.in/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Medz">
 <meta property="og:title" content="Medz — blood tests at home, reports on your phone">
 <meta property="og:description" content="Book blood tests with free home sample collection. A trained phlebotomist comes to you and reports reach your phone, usually within 24 hours.">
-<meta property="og:url" content="https://medz.vercel.app/">
-<meta property="og:image" content="https://medz.vercel.app/assets/img/og.jpg">
+<meta property="og:url" content="https://medz.co.in/">
+<meta property="og:image" content="https://medz.co.in/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -85,6 +85,11 @@
 </section>
 
 <section class="section-sm"><div class="wrap">
+  <div class="section-head"><div><h2 class="h2">What’s bothering you?</h2><p>Pick one and we show the tests that usually help. A guide, not a diagnosis.</p></div></div>
+  <div class="concerns" data-concerns></div>
+</div></section>
+
+<section class="section-sm"><div class="wrap">
   <div class="section-head"><div><h2 class="h2">Popular tests</h2><p>Prices include free home collection.</p></div><a class="link" href="lab-tests.html">All tests <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></a></div>
   <div class="rail" data-grid="test" data-popular="1" data-static="1" data-reveal-kids></div>
 </div></section>
@@ -110,6 +115,18 @@
   </div>
 </div></section>
 
+<section class="section-sm"><div class="wrap duo" data-reveal-kids>
+  <form class="card-plain pincheck" data-pincheck>
+    <h2>Do we come to your area?</h2><p>Enter your pincode to check home collection.</p>
+    <div class="pin-row"><label class="sr-only" for="pinHome">Pincode</label><input id="pinHome" inputmode="numeric" maxlength="6" placeholder="e.g. 440010" autocomplete="postal-code"><button class="btn" type="submit">Check</button></div>
+    <p class="pin-out" data-pin-out hidden aria-live="polite"></p>
+  </form>
+  <a class="card-plain report-card" href="sample-report.html">
+    <span class="report-mini" aria-hidden="true"><i class="ok"></i><i class="ok"></i><i class="low"></i><i class="ok"></i></span>
+    <div><h2>Reports you can understand</h2><p>Every value shows Normal, Low or High, with a line on what it means.</p><span class="link">See a sample report <svg class="i" aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></span></div>
+  </a>
+</div></section>
+
 <section class="section"><div class="wrap">
   <h2 class="h2" style="margin-bottom:24px">Why families choose Medz</h2>
   <div class="trust" data-reveal-kids>
@@ -122,7 +139,7 @@
 
 <section class="section soft" id="faq"><div class="wrap split">
   <div><h2 class="h2">Questions, answered</h2><p class="lede" style="margin-top:12px">Can’t find yours? <a class="link" href="contact.html">Contact us</a>.</p></div>
-  <div class="faq"><details><summary>How does home sample collection work?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Book a test and choose a time slot. A trained phlebotomist comes to your address with sealed, single-use kits, takes the sample in about ten minutes and drops it at our partner lab the same day. Collection is free.</p></details><details><summary>When will I get my report?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Most routine tests are reported the same day or within 24 hours. Each test page shows its usual report time. The report arrives in your Medz account and on email.</p></details><details><summary>Do I need to fast before my test?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Only for some tests, such as the lipid profile and fasting blood sugar. Every test shows “Fasting needed” or “No fasting” on its card, and we remind you when you book.</p></details><details><summary>Can I book a test for my parents?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Yes. Enter their address and phone number at checkout. Our phlebotomist visits them, and the report comes to your account so you can share it with their doctor.</p></details><details><summary>How do I pay?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Pay when the sample is collected, by cash or UPI. Online payment by UPI, card or netbanking is available at checkout where shown.</p></details><details><summary>Can I cancel or reschedule?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Yes. Contact us before the phlebotomist leaves for your address and we will reschedule or cancel at no cost. See the refund policy for details.</p></details></div>
+  <div class="faq"><details><summary>How does home sample collection work?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Book a test and choose a time slot. A trained phlebotomist comes to your address with sealed, single-use kits, takes the sample in about ten minutes and drops it at our partner lab the same day. Collection is free.</p></details><details><summary>When will I get my report?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Most routine tests are reported the same day or within 24 hours. Each test page shows its usual report time. The report arrives in your Medz account and on email.</p></details><details><summary>Do I need to fast before my test?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Only for some tests, such as the lipid profile and fasting blood sugar. Every test shows “Fasting needed” or “No fasting” on its card, and we remind you when you book.</p></details><details><summary>Can I book a test for my parents?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Yes. Enter their address and phone number at checkout. Our phlebotomist visits them, and the report comes to your account so you can share it with their doctor.</p></details><details><summary>How do I pay?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Pay when the sample is collected, by cash or UPI. Online payment by UPI, card or netbanking is available at checkout where shown.</p></details><details><summary>How will I understand my report?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Each value shows Normal, Low or High next to the normal range, with a line on what it means. <a class="link" href="sample-report.html">See a sample report</a>. Packages include a doctor call to explain your results.</p></details><details><summary>Can I cancel or reschedule?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary><p>Yes. Contact us before the phlebotomist leaves for your address and we will reschedule or cancel at no cost. See the refund policy for details.</p></details></div>
 </div></section>
 
 </main>

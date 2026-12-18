@@ -4,9 +4,10 @@
    ========================================================================== */
 window.MEDZ_CONFIG = {
   CITY: "Nagpur",                 // shown as "Now serving Nagpur"
+  SERVICE_PINS: ["440", "441"],   // pincode prefixes where home collection is available
   SUPPORT_PHONE: "",              // e.g. "+91 98XXXXXXXX"  → call buttons
   WHATSAPP: "",                   // e.g. "919800000000" (country code, no +) → WhatsApp buttons
-  SUPPORT_EMAIL: "support@medz.in",
+  SUPPORT_EMAIL: "",              // e.g. "care@medz.co.in" → email links (use a mailbox you own)
   ADDRESS: "",                    // registered address for footer + contact page
 
   // Licences: shown in the footer only when filled. Use the exact numbers on your certificates.
@@ -15,8 +16,9 @@ window.MEDZ_CONFIG = {
   PHARMACIST: "",                 // "Name, Reg. No. ..." of the registered pharmacist
   LAB_PARTNERS: [],               // e.g. [{ name: "Partner Lab", nabl: "MC-XXXX" }]
 
-  // Backend: leave empty until the API is live. Orders are then saved as requests
-  // in the customer's browser and your team confirms them by phone.
+  // Where bookings go. Without API_BASE, a booking is sent to WHATSAPP (customer taps
+  // Send), else the customer is asked to call SUPPORT_PHONE. With none of these set,
+  // the site says online booking opens soon and takes no order.
   API_BASE: "",                   // e.g. "https://api.medz.in/api"
   RAZORPAY_KEY: "",               // public key id (rzp_live_...) — online payment appears only when set
 

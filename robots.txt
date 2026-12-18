@@ -3,4 +3,4 @@ Allow: /
 Disallow: /cart.html
 Disallow: /profile.html
 Disallow: /tools/
-Sitemap: https://medz.vercel.app/sitemap.xml
+Sitemap: https://medz.co.in/sitemap.xml
