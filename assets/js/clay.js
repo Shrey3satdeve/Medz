@@ -71,7 +71,7 @@ export function buildScooter({ boxTex } = {}) {
 }
 
 /* ------------------------------------------------------------------- chibi */
-export function buildChibi({ shirtTex, backTex, frontTex, shirt = COL.purple, helmet = true, hair = 0x2b2033, pants = COL.dark } = {}) {
+export function buildChibi({ shirtTex, backTex, frontTex, shirt = COL.purple, helmet = true, straps = helmet, coat = false, hair = 0x2b2033, pants = COL.dark } = {}) {
   const g = new THREE.Group();
   const shirtM = shirtTex ? new THREE.MeshPhysicalMaterial({ map: shirtTex, roughness: 0.5, clearcoat: 0.3 }) : clay(shirt, { roughness: 0.55 });
   const sleeveM = clay(shirt, { roughness: 0.55 });
@@ -83,16 +83,18 @@ export function buildChibi({ shirtTex, backTex, frontTex, shirt = COL.purple, he
   const print = (t) => (t ? new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.5, clearcoat: 0.25 }) : plain);
   const torso = new THREE.Mesh(new RoundedBoxGeometry(0.56, 0.64, 0.7, 6, 0.2), [print(frontTex), print(backTex), plain, plain, plain, plain]);
   torso.position.y = 1.08; g.add(torso);
-  const hem = rbox(0.6, 0.1, 0.74, 0.05, clay(0x4f27c9, { roughness: 0.55 })); hem.position.y = 0.79; g.add(hem);       // jacket hem
-  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.05, 12, 32), black); collar.rotation.x = Math.PI / 2; collar.position.y = 1.4; g.add(collar);
+  const shade = new THREE.Color(shirt).multiplyScalar(0.82);
+  const hem = rbox(0.6, 0.1, 0.74, 0.05, clay(straps ? 0x4f27c9 : shade, { roughness: 0.55 })); hem.position.y = 0.79; g.add(hem);       // jacket hem
+  if (coat) { const flap = rbox(0.6, 0.4, 0.74, 0.08, plain); flap.position.y = 0.58; g.add(flap);
+    [0.36, -0.36].forEach((z) => g.add(at(rbox(0.04, 0.12, 0.14, 0.02, clay(0xd9dce6)), 0.3, 0.98, z * 0.6))); }
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.05, 12, 32), straps ? black : clay(shade, { roughness: 0.55 })); collar.rotation.x = Math.PI / 2; collar.position.y = 1.4; g.add(collar);
   // black vest straps over the shoulders, down the chest, with a chest clip
-  [0.17, -0.17].forEach((z) => {
+  if (straps) [0.17, -0.17].forEach((z) => {
     g.add(at(rbox(0.05, 0.5, 0.1, 0.02, black), 0.29, 1.12, z));
     g.add(at(rbox(0.5, 0.05, 0.1, 0.02, black), 0.03, 1.41, z));
     g.add(at(rbox(0.05, 0.42, 0.1, 0.02, black), -0.29, 1.16, z * 1.35));
   });
-  g.add(at(rbox(0.05, 0.06, 0.38, 0.02, black), 0.3, 1.16, 0));
-  g.add(at(rbox(0.06, 0.09, 0.12, 0.02, clay(0x9a94b0)), 0.32, 1.16, 0));
+  if (straps) { g.add(at(rbox(0.05, 0.06, 0.38, 0.02, black), 0.3, 1.16, 0)); g.add(at(rbox(0.06, 0.09, 0.12, 0.02, clay(0x9a94b0)), 0.32, 1.16, 0)); }
   // head + helmet
   const headG = new THREE.Group(); headG.position.y = 1.78; g.add(headG);
   const face = ball(0.33, skin); headG.add(face);

@@ -28,6 +28,7 @@
   /* ---------- lab story ---------- */
   const story = $("[data-story-section]");
   if (story) {
+    const fd = parseFloat(story.dataset.fade) || 0.04;
     const caps = $$("[data-show]", story).map((el) => { const [a, b] = el.dataset.show.split(",").map(Number); return { el, a, b }; });
     const bar = $(".story-bar i", story);
     let ticking = false;
@@ -42,7 +43,7 @@
       story.classList.toggle("past-hero", p > heroEnd);
       if (bar) bar.style.transform = `scaleX(${p})`;
       for (const c of caps) {
-        const o = REDUCE ? (c === caps[0] ? 1 : 0) : smooth(c.a - 0.04, c.a + 0.04, p) * (1 - smooth(c.b - 0.04, c.b + 0.04, p));
+        const o = REDUCE ? (c === caps[0] ? 1 : 0) : smooth(c.a - fd, c.a + fd, p) * (1 - smooth(c.b - fd, c.b + fd, p));
         c.el.style.opacity = o.toFixed(3);
         c.el.style.transform = `translate3d(0, ${((1 - o) * 20).toFixed(1)}px, 0)`;
       }

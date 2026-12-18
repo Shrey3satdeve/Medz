@@ -21,7 +21,7 @@ function init(host) {
   const ctl = (window.medzScene = window.medzScene || { p: 0 });
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-  let dpr = Math.min(devicePixelRatio, 2);
+  let dpr = Math.min(devicePixelRatio, 2.5);
   renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -52,7 +52,7 @@ function init(host) {
   function canvasTex(w, h, draw) {
     const c = document.createElement("canvas"); c.width = w; c.height = h;
     const x = c.getContext("2d"); draw(x, w, h);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     t.userData = { c, x }; return t;
   }
   const F = (wt, px) => `${wt} ${px}px Figtree, "Helvetica Neue", Arial, sans-serif`;
@@ -192,16 +192,16 @@ function init(host) {
   const routeTotal = routeGeo.index.count;
 
   /* ---------------- scooter + phlebotomist (clay toy style) ---------------- */
-  const backTex = canvasTex(512, 512, (x, w, h) => {
+  const backTex = canvasTex(1024, 1024, (x, w, h) => { x.scale(2, 2); w = 512; h = 512;
     x.fillStyle = "#6a3cf0"; x.fillRect(0, 0, w, h);
     txt(x, "medz", w / 2, h * 0.55, 800, 104, "#ffffff", "center");
     txt(x, "LAB TEAM", w / 2, h * 0.68, 700, 34, "#d9ccff", "center");
   });
-  const frontTex = canvasTex(512, 512, (x, w, h) => {
+  const frontTex = canvasTex(1024, 1024, (x, w, h) => { x.scale(2, 2); w = 512; h = 512;
     x.fillStyle = "#6a3cf0"; x.fillRect(0, 0, w, h);
     logo(x, w * 0.6, h * 0.28, 84); txt(x, "medz", w * 0.6 + 42, h * 0.28 + 124, 800, 40, "#ffffff", "center");
   });
-  const boxTex = canvasTex(512, 512, (x, w, h) => {
+  const boxTex = canvasTex(1024, 1024, (x, w, h) => { x.scale(2, 2); w = 512; h = 512;
     x.fillStyle = "#3f1fb0"; x.fillRect(0, 0, w, h);
     // white capsule mark, like the icon on the reference box
     x.save(); x.translate(w / 2, 190); x.rotate(-0.6);
@@ -366,7 +366,7 @@ function init(host) {
   const bw = rbox(10, 4.4, 0.2, 0.04, wallM); bw.position.set(RX, 2.2, -3.1); room.add(bw);
   const sw = rbox(0.2, 4.4, 7.2, 0.04, mat(0xf1ecff, { roughness: 0.95, clearcoat: 0 })); sw.position.set(RX - 5, 2.2, 0.4); room.add(sw);
   const skirt = rbox(10, 0.14, 0.06, 0.02, mat(0xffffff)); skirt.position.set(RX, 0.07, -2.98); room.add(skirt);
-  const winTex = canvasTex(512, 384, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#cfe3ff"); g.addColorStop(1, "#f4eeff"); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  const winTex = canvasTex(1024, 768, (x, w, h) => { x.scale(2, 2); w = 512; h = 384; const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#cfe3ff"); g.addColorStop(1, "#f4eeff"); x.fillStyle = g; x.fillRect(0, 0, w, h);
     x.fillStyle = "#ffe7a3"; x.beginPath(); x.arc(380, 110, 46, 0, Math.PI * 2); x.fill(); x.fillStyle = "#bfe3d0"; [[60, 340, 95], [175, 360, 75], [440, 350, 85]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, Math.PI * 2); x.fill(); }); });
   const win = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.4), new THREE.MeshBasicMaterial({ map: winTex, toneMapped: false })); win.position.set(RX - 1.7, 2.45, -2.99); room.add(win);
   [[0, 0.75, 2.1, 0.1], [0, -0.75, 2.1, 0.1], [-1.0, 0, 0.1, 1.6], [1.0, 0, 0.1, 1.6], [0, 0, 0.06, 1.5]].forEach(([dx, dy, w, h]) => { const f = rbox(w, h, 0.1, 0.02, mat(0xffffff)); f.position.set(RX - 1.7 + dx, 2.45 + dy, -2.95); room.add(f); });
@@ -394,32 +394,40 @@ function init(host) {
   pat.group.position.set(RX + 0.35, -0.2, -1.05); pat.group.rotation.y = -Math.PI / 2;
   pat.legs.forEach((l) => { l.hip.rotation.z = 1.5; l.knee.rotation.z = -1.45; });
   pat.arms[0].rotation.set(-0.12, 0, 0.1);
-  const pArm = pat.arms[1]; pArm.rotation.set(1.0, 0, 0.55);
+  const pArm = pat.arms[1]; pArm.rotation.set(0.2, 0.5, 1.25);
   room.add(pat.group);
   const tq = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.035, 10, 28), mat(C.lilac, { roughness: 0.5 })); tq.rotation.x = Math.PI / 2; tq.position.y = -0.1; pArm.add(tq);
   const plaster = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.028, 10, 28), mat(0xf1d6b4, { roughness: 0.7 })); plaster.rotation.x = Math.PI / 2; plaster.position.y = -0.3; plaster.visible = false; pArm.add(plaster);
   room.updateMatrixWorld(true);
-  const I = pArm.localToWorld(new THREE.Vector3(0, -0.3, 0));
-  const OUT = new THREE.Vector3(0.62, 0.42, 0.32).normalize();
+  const shW = pArm.getWorldPosition(new THREE.Vector3()), hdW = pArm.localToWorld(new THREE.Vector3(0, -0.52, 0));
+  const armDir = hdW.clone().sub(shW).normalize();
+  const upP = new THREE.Vector3(0, 1, 0).addScaledVector(armDir, -armDir.y).normalize();
+  const I = pArm.localToWorld(new THREE.Vector3(0, -0.3, 0)).addScaledVector(upP, 0.085);          // skin over the inner elbow
+  const OUT = armDir.clone().multiplyScalar(Math.cos(0.35)).addScaledVector(upP, Math.sin(0.35)).normalize();  // tube lies along the forearm, 20 degrees up
+  const TS = 0.42;                                                                                     // real-world size next to the people
 
   // the phlebotomist indoors: no helmet, mask and gloves on
   const P2 = buildChibi({ helmet: false, backTex, frontTex, hair: 0x2b2033 });
   P2.arms.forEach((a) => (a.children[1].material = glove));
-  const mask = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), clay(0xbfe3f2, { roughness: 0.6 })); mask.scale.set(0.45, 0.55, 1.15); mask.position.set(0.26, -0.12, 0); P2.headG.add(mask);
+  const mask = new THREE.Mesh(new THREE.SphereGeometry(0.345, 40, 20, Math.PI - 0.95, 1.9, 1.62, 0.78), clay(0xbfe3f2, { roughness: 0.65, side: THREE.DoubleSide })); P2.headG.add(mask);
   room.add(P2.group);
-  const G = I.clone().addScaledVector(OUT, 0.62);
-  const S0 = new THREE.Vector3(G.x + 0.5, 0, G.z - 0.36);         // where the phlebotomist stands
-  const roomKit = sc.kit.clone(true); roomKit.scale.setScalar(0.6); roomKit.position.set(S0.x + 0.65, 0, S0.z - 0.35); roomKit.rotation.y = -0.4; room.add(roomKit);
+  const G = I.clone().addScaledVector(OUT, 0.32 * TS + 0.08);
+  const S0 = new THREE.Vector3(G.x + 0.62, 0, G.z - 0.18);          // the phlebotomist sits on a stool here
+  const faceY = Math.atan2(-(G.z - S0.z), G.x - S0.x);
+  const stool = new THREE.Group(); const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.08, 28), mat(C.lilac, { roughness: 0.4, clearcoat: 0.6 })); seat.position.y = 0.42; stool.add(seat);
+  [0, 1, 2].forEach((i) => { const a = (i / 3) * Math.PI * 2, l = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.42, 10), mat(0xffffff)); l.position.set(Math.cos(a) * 0.17, 0.21, Math.sin(a) * 0.17); stool.add(l); });
+  stool.position.set(S0.x + 0.05, 0, S0.z); room.add(shadow(stool));
+  const roomKit = sc.kit.clone(true); roomKit.scale.setScalar(0.6); roomKit.position.set(S0.x + 0.55, 0, S0.z - 0.55); roomKit.rotation.y = -0.4; room.add(roomKit);
   const kitLid = roomKit.children[1], lid0 = kitLid.position.clone();
   const kitTop = roomKit.position.clone().add(new THREE.Vector3(0, 0.62, 0));
-  const T1 = makeTube(0x8f6fe8, true); room.add(T1.g); T1.g.visible = false;
+  const T1 = makeTube(0x8f6fe8, true); room.add(T1.g); T1.g.visible = false; const hold = 0.32 * TS;
 
   /* ---------- the partner lab ---------- */
   const lab = new THREE.Group(); lab.visible = false; scene.add(lab);
   const lfl = rbox(17, 0.2, 7.2, 0.05, mat(0xeef0f6, { roughness: 0.7, clearcoat: 0.3 })); lfl.position.set(LX + 2.5, -0.1, 0); lab.add(lfl);
   for (let x = -5.5; x <= 10.5; x += 0.9) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.015, 7.2), new THREE.MeshBasicMaterial({ color: 0xdfe2ec })); l.rotation.x = -Math.PI / 2; l.position.set(LX + x, 0.002, 0); lab.add(l); }
   const lbw = rbox(17, 4.6, 0.2, 0.04, mat(0xf6f7fc, { roughness: 0.95, clearcoat: 0 })); lbw.position.set(LX + 2.5, 2.3, -3.1); lab.add(lbw);
-  const signTex = canvasTex(1024, 220, (x, w, h) => { rr(x, 0, 0, w, h, 40, "#7b5cf5"); logo(x, 40, 50, 120); txt(x, "medz partner lab", 190, 118, 800, 76, "#ffffff"); txt(x, "Sample testing", 192, 176, 600, 40, "#e6ddff"); });
+  const signTex = canvasTex(2048, 440, (x, w, h) => { x.scale(2, 2); w = 1024; h = 220; rr(x, 0, 0, w, h, 40, "#7b5cf5"); logo(x, 40, 50, 120); txt(x, "medz partner lab", 190, 118, 800, 76, "#ffffff"); txt(x, "Sample testing", 192, 176, 600, 40, "#e6ddff"); });
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.73), new THREE.MeshBasicMaterial({ map: signTex, transparent: true, toneMapped: false })); sign.position.set(LX - 0.4, 3.35, -2.99); lab.add(sign);
   const bench = new THREE.Group();
   const top = rbox(9.4, 0.12, 1.35, 0.04, mat(0xffffff, { roughness: 0.3, clearcoat: 0.8 })); top.position.y = 0.98; bench.add(top);
@@ -432,7 +440,7 @@ function init(host) {
   an.add(atP(rbox(1.9, 1.35, 1.1, 0.1, mat(0xffffff, { roughness: 0.35, clearcoat: 0.7 })), 0, 0.675, 0));
   const stripeA = rbox(1.92, 0.12, 1.12, 0.05, mat(C.lilac)); stripeA.position.y = 0.2; an.add(stripeA);
   const bay = rbox(1.0, 0.32, 0.08, 0.04, mat(0x2a2540)); bay.position.set(-0.3, 0.42, 0.53); an.add(bay);
-  const anTex = canvasTex(640, 400, () => {});
+  const anTex = canvasTex(1280, 800, (x) => x.scale(2, 2));
   const anScr = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.6), new THREE.MeshBasicMaterial({ map: anTex, toneMapped: false })); anScr.position.set(0.32, 0.98, 0.556); an.add(anScr);
   const led = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 10), new THREE.MeshBasicMaterial({ color: 0x3ddc97 })); led.position.set(0.82, 0.45, 0.56); an.add(led);
   an.position.set(LX + 0.7, BT, -2.35); lab.add(shadow(an));
@@ -465,15 +473,15 @@ function init(host) {
   const obj = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.03, 0.18, 12), msD); obj.position.set(0, 0.5, 0.05); ms.add(obj);
   ms.position.set(LX - 2.4, BT, -2.35); lab.add(shadow(ms));
   // rack of tubes
-  const rack = new THREE.Group(); const rb = rbox(0.75, 0.12, 0.26, 0.04, mat(C.lilacSoft)); rb.position.y = 0.06; rack.add(rb);
-  [0x8f6fe8, 0xe8b93a, 0x9b9aa6, 0x8f6fe8, 0xe8b93a].forEach((c, i) => { if (i === 0) return; const t = makeTube(c, false); t.blood.scale.y = 0.6 + (i % 2) * 0.2; t.blood.material = mat(i % 3 ? 0x9e0f1c : 0xd9b23a, { roughness: 0.25, clearcoat: 1 }); t.g.scale.setScalar(0.8); t.g.position.set(-0.28 + i * 0.14, 0.08, 0); rack.add(t.g); });
+  const rack = new THREE.Group(); const rb = rbox(0.66, 0.1, 0.18, 0.03, mat(C.lilacSoft)); rb.position.y = 0.06; rack.add(rb);
+  [0x8f6fe8, 0xe8b93a, 0x9b9aa6, 0x8f6fe8, 0xe8b93a].forEach((c, i) => { if (i === 0) return; const t = makeTube(c, false); t.blood.scale.y = 0.6 + (i % 2) * 0.2; t.blood.material = mat(i % 3 ? 0x9e0f1c : 0xd9b23a, { roughness: 0.25, clearcoat: 1 }); t.g.scale.setScalar(0.42); t.g.position.set(-0.24 + i * 0.12, 0.08, 0); rack.add(t.g); });
   lab.add(rack);
   const rack0 = new THREE.Vector3(LX - 0.9, BT, -2.05), rack1 = new THREE.Vector3(LX + 0.4, BT, -1.88), rack2 = new THREE.Vector3(LX + 0.4, BT + 0.25, -2.4);
   const labKit = sc.kit.clone(true); labKit.scale.setScalar(0.6); labKit.position.set(LX - 1.6, BT, -2.25); labKit.rotation.y = 0.3; lab.add(labKit);
   labKit.children[1].position.set(-0.35, 0.7, 0); labKit.children[1].rotation.z = 1.2;
-  const T2 = makeTube(0x8f6fe8, false); T2.blood.scale.y = 0.85; T2.label.forEach((m) => (m.visible = true)); T2.g.scale.setScalar(0.8); lab.add(T2.g);
+  const T2 = makeTube(0x8f6fe8, false); T2.blood.scale.y = 0.85; T2.label.forEach((m) => (m.visible = true)); T2.g.scale.setScalar(0.42); lab.add(T2.g);
   // lab technician at the microscope, white coat
-  const tech = buildChibi({ shirt: 0xffffff, helmet: false, pants: 0x3b4a7a, hair: 0x4a2f22 });
+  const tech = buildChibi({ shirt: 0xfdfdff, helmet: false, coat: true, pants: 0x3b4a7a, hair: 0x4a2f22 });
   tech.arms.forEach((a) => (a.children[1].material = glove));
   tech.group.position.set(LX - 2.4, 0, -1.45); tech.group.rotation.y = Math.PI / 2;
   tech.arms.forEach((a, i) => a.rotation.set(0, 0, 0.9)); lab.add(tech.group);
@@ -486,12 +494,12 @@ function init(host) {
   const roomKeys = () => {
     const wideA = widen(V(RX + 1.2, 2.6, 6.2), V(RX + 0.4, 0.95, -1.3), 0.75);
     const wideB = widen(V(RX + 1.4, 2.2, 5.0), V(RX + 0.6, 0.95, -1.2), 0.8);
-    const close = widen(I.clone().add(V(0.9, 0.75, 3.3)), I.clone().add(V(0.35, 0.12, 0)), 0.7);
+    const close = widen(I.clone().add(V(-0.45, 0.8, 1.9)), I.clone().add(V(0.05, 0.0, 0)), 0.7);
     return [{ p: B0, ...wideA }, { p: 0.6, ...wideB }, { p: 0.635, ...close }, { p: 0.69, ...close }, { p: 0.715, ...wideB }, { p: C0, ...wideB }];
   };
   const labKeys = () => {
     const wideL = widen(V(LX + 0.3, 2.8, 6.6), V(LX + 0.1, 1.45, -1.6), 0.85);
-    const rackV = widen(V(LX - 0.3, 2.3, 3.6), V(LX - 0.5, 1.3, -2.1), 0.8);
+    const rackV = widen(V(LX - 0.4, 1.9, 2.4), V(LX - 0.5, 1.2, -2.1), 0.8);
     const anV = widen(V(LX + 1.0, 2.0, 2.4), V(LX + 0.9, 1.85, -2.2), 0.8);
     const midV = widen(V(LX + 2.6, 2.8, 6.4), V(LX + 2.9, 1.9, -1.0));
     const ph = framePhone(LX + 5.4, portrait ? 0.48 : 0.6, portrait ? 0.36 : 0.37, 0.5); ph.pos.y += 0.2; ph.look.y += 0.2;
@@ -504,47 +512,52 @@ function init(host) {
   let curPhase = -1;
   const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), UPV = V(0, 1, 0);
 
+  function aim(arm, target) {
+    const lt = P2.group.worldToLocal(tmp.copy(target)), sz = arm.position.z;
+    const fwd = lt.x, down = arm.position.y - lt.y;
+    arm.rotation.set(Math.atan2(sz - lt.z, Math.hypot(fwd, down)), 0, Math.atan2(fwd, down));
+  }
   function updRoom(P, t) {
     const b = Math.min(1, Math.max(0, (P - 0.565) / (0.735 - 0.565)));
-    // phlebotomist walks in, then stands by the bed
-    const w = sm(0, 0.16, b);
+    // phlebotomist walks in and sits on the stool by the bed
+    const w = sm(0, 0.15, b), sit = sm(0.15, 0.2, b);
     const from = V(RX + 4.2, 0, 1.8);
     P2.group.position.lerpVectors(from, S0, w);
-    P2.group.rotation.y = w < 0.98 ? Math.atan2(-(S0.z - from.z), S0.x - from.x) : Math.PI;
-    walkLegs(P2, w * 30, w < 0.98); P2.group.position.y = w < 0.98 ? Math.abs(Math.sin(w * 30)) * 0.03 : 0;
+    P2.group.rotation.y = w < 0.98 ? Math.atan2(-(S0.z - from.z), S0.x - from.x) : faceY;
+    walkLegs(P2, w * 30, w < 0.98);
+    P2.group.position.y = (w < 0.98 ? Math.abs(Math.sin(w * 30)) * 0.03 : 0) - 0.33 * sit;
+    if (sit > 0) P2.legs.forEach((l) => { l.hip.rotation.z = 1.5 * sit; l.knee.rotation.z = -1.45 * sit; });
+    P2.group.updateMatrixWorld(true);
     // kit opens and closes
     const open = sm(0.16, 0.24, b) * (1 - sm(0.9, 0.97, b));
     kitLid.position.set(lid0.x - 0.35 * open, lid0.y + 0.1 * open, lid0.z); kitLid.rotation.z = 1.2 * open;
-    // tourniquet, then plaster
+    // tourniquet above the elbow, then a plaster
     const tqk = sm(0.22, 0.28, b) * (1 - sm(0.64, 0.68, b)); tq.visible = tqk > 0.01; tq.scale.setScalar(Math.max(0.01, tqk));
     plaster.visible = b > 0.71;
-    // tube: from the kit to the arm, fills, out, labelled, back into the kit
+    // needle and tube: from the kit, lies along the forearm, needle into the inner elbow, fills, out, labelled, back
     let pos = null; const fill = sm(0.47, 0.64, b);
+    const hover = I.clone().addScaledVector(OUT, 0.22).addScaledVector(upP, 0.12), inV = I.clone().addScaledVector(OUT, -0.035);
     if (b > 0.3 && b < 0.92) {
-      const hover = I.clone().addScaledVector(OUT, 0.55);
       if (b < 0.4) pos = kitTop.clone().lerp(hover, sm(0.3, 0.4, b));
-      else if (b < 0.47) pos = hover.clone().lerp(I.clone().addScaledVector(OUT, -0.03), sm(0.42, 0.47, b));
-      else if (b < 0.66) pos = I.clone().addScaledVector(OUT, -0.03);
-      else if (b < 0.8) pos = I.clone().addScaledVector(OUT, -0.03).lerp(hover, sm(0.66, 0.71, b));
+      else if (b < 0.47) pos = hover.clone().lerp(inV, sm(0.42, 0.47, b));
+      else if (b < 0.66) pos = inV.clone();
+      else if (b < 0.8) pos = inV.clone().lerp(hover, sm(0.66, 0.71, b));
       else pos = hover.clone().lerp(kitTop, sm(0.8, 0.9, b));
     }
     T1.g.visible = !!pos;
     if (pos) {
       T1.g.position.copy(pos); T1.g.quaternion.setFromUnitVectors(UPV, OUT);
-      T1.g.scale.setScalar(Math.min(sm(0.3, 0.33, b), 1 - sm(0.88, 0.92, b)) || 0.001);
+      T1.g.scale.setScalar(TS * Math.max(0.001, Math.min(sm(0.3, 0.33, b), 1 - sm(0.88, 0.92, b))));
       T1.blood.scale.y = Math.max(0.001, fill * 0.85);
       T1.label.forEach((m) => (m.visible = b > 0.74));
     }
-    // reaching arm follows the tube
-    const reach = pos ? 1 : 0, arm = P2.arms[1];
-    if (reach && w > 0.98) {
-      arm.getWorldPosition(tmp); tmp2.copy(pos).addScaledVector(OUT, 0.62);
-      const fwd = tmp.x - tmp2.x, down = tmp.y - tmp2.y, lat = tmp2.z - tmp.z;
-      arm.rotation.set(Math.atan2(lat, Math.hypot(fwd, down)) * 0.8, 0, Math.atan2(fwd, down));
-    } else if (w > 0.98) arm.rotation.set(0, 0, 0.1);
-    P2.arms[0].rotation.set(0, 0, w > 0.98 && b > 0.2 && b < 0.7 ? 0.9 : 0.1);
-    P2.headG.rotation.z = w > 0.98 ? -0.25 : 0;
-    // patient: small breath, looks at the phlebotomist, thumbs up at the end
+    // hands: right hand holds the tube, left hand steadies the patient's wrist
+    if (sit > 0.98) {
+      if (pos) aim(P2.arms[1], tmp2.copy(pos).addScaledVector(OUT, hold)); else P2.arms[1].rotation.set(0, 0, 0.5);
+      if (b > 0.24 && b < 0.72) aim(P2.arms[0], hdW); else P2.arms[0].rotation.set(0, 0, 0.5);
+    } else { P2.arms[1].rotation.set(0, 0, 0.1); P2.arms[0].rotation.set(0, 0, 0.1); }
+    P2.headG.rotation.z = sit > 0.98 ? -0.3 : 0;
+    // patient: breathes, looks at the phlebotomist, thumbs up at the end
     pat.torso.scale.y = 1 + Math.sin(t * 2) * 0.01;
     pat.headG.rotation.y = -0.35 * sm(0.1, 0.2, b);
     pat.arms[0].rotation.z = b > 0.92 ? 0.1 + sm(0.92, 0.97, b) * 1.9 : 0.1;
@@ -558,9 +571,9 @@ function init(host) {
     rack.position.copy(rack0).lerp(rack1, sm(0.25, 0.4, c)).lerp(rack2, sm(0.4, 0.5, c));
     rack.visible = c < 0.5;
     const tubeFrom = labKit.position.clone().add(V(0, 0.55, 0));
-    T2.g.position.copy(tubeFrom).lerp(rack0.clone().add(V(-0.25, 0.08, 0)), a);
+    T2.g.position.copy(tubeFrom).lerp(rack0.clone().add(V(-0.24, 0.08, 0)), a);
     T2.g.position.y += Math.sin(a * Math.PI) * 0.45;
-    if (c > 0.22) T2.g.position.copy(rack.position).add(V(-0.25, 0.08, 0));
+    if (c > 0.22) T2.g.position.copy(rack.position).add(V(-0.24, 0.08, 0));
     T2.g.visible = c < 0.5;
     // analyzer
     if (c < 0.5) anDraw("idle"); else if (c < 0.86) anDraw("run", sm(0.5, 0.85, c)); else anDraw("done");
@@ -658,7 +671,7 @@ function init(host) {
   function loop() {
     if (!visible || document.hidden) { running = false; return; }
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000), raw = now - last; last = now;
-    if (raw > 30) { if (++slow > 60) { slow = 0; if (renderer.shadowMap.enabled) renderer.shadowMap.enabled = false; else if (dpr > 1.5) { dpr = 1.5; renderer.setPixelRatio(dpr); resize(); } } } else if (slow > 0) slow--;
+    if (raw > 30) { if (++slow > 60) { slow = 0; if (renderer.shadowMap.enabled) renderer.shadowMap.enabled = false; else if (dpr > 2) { dpr = 2; renderer.setPixelRatio(dpr); resize(); } else if (dpr > 1.5) { dpr = 1.5; renderer.setPixelRatio(dpr); resize(); } } } else if (slow > 0) slow--;
     draw((now - t0) / 1000, dt);
     requestAnimationFrame(loop);
   }

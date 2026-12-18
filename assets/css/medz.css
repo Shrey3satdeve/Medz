@@ -641,3 +641,9 @@ h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; 
   .cat-main .tcard-art .organ { width: 96px; height: 96px; }
   .cat-main .tcard p { font-size: 13.5px; }
 }
+
+/* journey fills the whole screen on phones, also when the browser bar hides */
+.journey .story-sticky { height: 100vh; height: 100lvh; }
+.journey .story-cap { bottom: calc(9% + 100lvh - 100svh); }
+.journey .story-bar { bottom: calc(4% + 100lvh - 100svh); }
+@media (max-width: 900px) and (orientation: portrait) { .journey .story-cap { bottom: calc(12% + 100lvh - 100svh); } }
