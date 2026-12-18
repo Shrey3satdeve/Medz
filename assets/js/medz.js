@@ -230,14 +230,23 @@
     const card = kind === "test" ? testCard : kind === "pkg" ? pkgCard : productCard;
     function render() {
       const q = (input ? input.value : "").trim().toLowerCase();
-      const list = items.filter((p) => (cat === "All" || p.cat === cat) && (!q || [p.name, p.short, p.cat, p.desc].join(" ").toLowerCase().includes(q))).slice(0, limit);
-      grid.innerHTML = list.length ? list.map(card).join("") :
+      const pool = cat === "Packages" ? catalog.filter((p) => p.kind === "pkg") : items;
+      const list = pool.filter((p) => (cat === "All" || cat === "Packages" || p.cat === cat) && (!q || [p.name, p.short, p.cat, p.desc, p.organLabel || ""].join(" ").toLowerCase().includes(q))).slice(0, limit);
+      grid.classList.toggle("is-pkgs", cat === "Packages");
+      grid.innerHTML = list.length ? list.map(cat === "Packages" ? pkgCard : card).join("") :
         `<div class="no-results"><b>No match for “${esc(q)}”${cat !== "All" ? " in " + esc(cat) : ""}.</b><br>Try another name, or <button class="link" data-clear>see everything</button>.</div>`;
-      if (note) note.textContent = q || cat !== "All" ? `${list.length} of ${items.length} shown` : `${items.length} available`;
+      if (note) note.textContent = q ? `${list.length} match${list.length === 1 ? "" : "es"} for “${q}”` : `${list.length} ${cat === "Packages" ? "package" : "test"}${list.length === 1 ? "" : "s"}`;
     }
-    chips.forEach((c) => c.addEventListener("click", () => { cat = c.dataset.filter; chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c))); render(); }));
+    const title = $("[data-cat-title]", scope), main = $("[data-cat-main]", scope);
+    chips.forEach((c) => c.addEventListener("click", () => {
+      cat = c.dataset.filter; chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+      if (title) title.textContent = c.dataset.title || cat;
+      render();
+      if (main && main.scrollHeight > main.clientHeight + 4) main.scrollTo({ top: 0, behavior: "smooth" });
+      const shell = main && main.parentElement; if (shell && shell.getBoundingClientRect().top < 0) shell.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
     input && input.addEventListener("input", render);
-    grid.addEventListener("click", (e) => { if (e.target.closest("[data-clear]")) { input.value = ""; cat = "All"; chips.forEach((x, i) => x.setAttribute("aria-pressed", String(i === 0))); render(); input.focus(); } });
+    grid.addEventListener("click", (e) => { if (e.target.closest("[data-clear]")) { input.value = ""; cat = "All"; chips.forEach((x, i) => x.setAttribute("aria-pressed", String(i === 0))); if (title) title.textContent = "All tests"; render(); input.focus(); } });
     render();
   });
 
