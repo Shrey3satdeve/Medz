@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /cart.html
-Disallow: /profile.html
+Disallow: /cart
+Disallow: /profile
 Disallow: /tools/
 Sitemap: https://medz.co.in/sitemap.xml

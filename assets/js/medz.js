@@ -311,6 +311,8 @@
       detail.innerHTML = `<div class="done"><h1>We couldn’t find that ${want === "test" ? "test" : "product"}</h1><p>It may have been renamed or removed.</p><a class="btn" style="margin-top:20px" href="${want === "test" ? "lab-tests.html" : "pharma.html"}">See all ${want === "test" ? "tests" : "medicines"}</a></div>`;
     } else if (want === "test") {
       document.title = `${p.name} at home — Medz`;
+      const canon = document.querySelector('link[rel="canonical"]') || document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" }));
+      canon.href = `${location.origin}/test?id=${encodeURIComponent(p.id)}`;
       const related = catalog.filter((x) => x.kind === "test" && x.id !== p.id && (x.cat === p.cat || x.popular)).slice(0, 3);
       detail.innerHTML = `<div class="detail">
         <div class="detail-main">
