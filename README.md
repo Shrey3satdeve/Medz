@@ -4,7 +4,7 @@ The website for Medz, focused on booking blood tests at home in Nagpur.
 
 **Live site:** https://medz.co.in/
 
-Related apps: [medz-user-app](https://github.com/Shrey3satdeve/medz-user-app) · [medz-delivery-app](https://github.com/Shrey3satdeve/medz-delivery-app)
+Related apps: `medz-user-app` · [medz-delivery-app](https://github.com/Shrey3satdeve/medz-delivery-app)
 
 ## Features
 
